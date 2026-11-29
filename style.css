@@ -266,15 +266,16 @@ p { margin: 0 0 1em; }
   border-top: 6px solid var(--tint);
   box-shadow: 0 0 0 1px #2e2933;
   color: var(--concrete);
+  display: flex; flex-direction: column;
 }
 .gang--sirops { --tint: #9a5bd0; }
 .gang--caimans { --tint: #4fae5a; }
 .gang--requins { --tint: #e2b93a; }
 .gang--culte { --tint: #e8672c; }
-.gang__emblem { height: 96px; width: auto; image-rendering: pixelated; margin-bottom: 14px; }
+.gang__emblem { height: 96px; width: auto; image-rendering: pixelated; margin-bottom: 14px; align-self: flex-start; }
 .gang h3 { margin: 0 0 2px; color: var(--tint); font: 800 20px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .04em; }
 .gang__turf { font: 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--concrete-dark); }
-.gang__boss { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; padding-top: 12px; border-top: 1px dashed #3a343f; color: var(--bright); font: 700 13px/1 var(--mono); text-transform: uppercase; }
+.gang__boss { display: flex; align-items: center; gap: 10px; margin: auto 0 0; padding-top: 12px; border-top: 1px dashed #3a343f; color: var(--bright); font: 700 13px/1 var(--mono); text-transform: uppercase; }
 .gang__boss img { width: 56px; height: 56px; image-rendering: pixelated; }
 
 /* BO */
