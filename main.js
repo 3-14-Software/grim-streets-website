@@ -17,7 +17,6 @@
   ];
   const comic = document.getElementById("comic");
   let page = 0;
-  let step = 0;
   const pct = (value, of) => `${(value / of) * 100}%`;
   const boxOf = (quad) => {
     const xs = quad.map((p) => p[0]), ys = quad.map((p) => p[1]);
@@ -65,9 +64,9 @@
     });
   }
 
+  // La planche est montrée entière, d'un bloc : pas de lecture case par case.
   function drawPage(index) {
     page = index;
-    step = 0;
     comic.textContent = "";
     PAGES[page].forEach(([image, quad, , width, text]) => {
       const r = boxOf(quad);
@@ -82,26 +81,8 @@
       box.append(cap);
       comic.append(box);
     });
-    const more = document.createElement("span");
-    more.className = "comic__more";
-    more.textContent = "▶";
-    comic.append(more);
     placeCaptions();
-    advance();
   }
-  function advance() {
-    const cases = comic.querySelectorAll(".comic__case");
-    if (step >= cases.length) {
-      drawPage((page + 1) % PAGES.length);
-      return;
-    }
-    cases[step].classList.add("is-on");
-    step += 1;
-  }
-  comic.addEventListener("click", advance);
-  comic.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") { event.preventDefault(); advance(); }
-  });
   new ResizeObserver(placeCaptions).observe(comic);
   if (document.fonts) document.fonts.ready.then(placeCaptions);
   drawPage(0);
@@ -131,6 +112,17 @@
     button.innerHTML = `<img src="assets/shots/${id}_s.webp" alt="${caption}" loading="lazy" width="640" height="360"><span>${caption}</span>`;
     grid.append(button);
   });
+  // Sur un petit écran, six captures d'abord ; les autres derrière un lien discret.
+  const FOLD = 6;
+  if (SHOTS.length > FOLD) {
+    grid.classList.add("shots--folded");
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "shots__more";
+    more.textContent = `Voir les ${SHOTS.length - FOLD} autres captures`;
+    more.addEventListener("click", () => { grid.classList.remove("shots--folded"); more.remove(); });
+    grid.after(more);
+  }
 
   const viewer = document.getElementById("viewer");
   const viewerImg = document.getElementById("viewer-img");

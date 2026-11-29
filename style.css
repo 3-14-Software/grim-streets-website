@@ -155,24 +155,16 @@ p { margin: 0 0 1em; }
 .hint--flat { margin: 0; }
 .comic {
   container-type: inline-size; position: relative; aspect-ratio: 16 / 9;
-  background: var(--ink); cursor: pointer; user-select: none;
+  background: var(--ink); user-select: none;
   box-shadow: 0 0 0 1px var(--crack), 10px 10px 0 rgba(0,0,0,.5);
 }
-.comic:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
-.comic__case { position: absolute; overflow: hidden; margin: 0; opacity: 0; }
+.comic__case { position: absolute; overflow: hidden; margin: 0; }
 .comic__case img { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
-.comic__case.is-on { opacity: 1; animation: case-in .21s steps(3, jump-start); }
-@keyframes case-in { from { opacity: 0; } to { opacity: 1; } }
 .comic__cap {
   position: absolute; margin: 0; padding: .55cqw .8cqw;
   background: var(--bright); color: var(--ink); box-shadow: .35cqw .35cqw 0 var(--ink);
   font: 700 1.62cqw/1.28 "Comic Neue", "Comic Sans MS", var(--sans); text-transform: uppercase; letter-spacing: .04em;
 }
-.comic__more {
-  position: absolute; right: 1.4cqw; bottom: 1.2cqw; color: var(--gold-light);
-  font: 700 2.4cqw/1 var(--mono); animation: blink 1s steps(2) infinite;
-}
-@keyframes blink { 50% { opacity: 0; } }
 .title--sub { margin-top: clamp(48px, 7vw, 80px); }
 .cast { list-style: none; padding: 0; margin: 0 auto; display: grid; gap: 14px; grid-template-columns: repeat(3, 1fr); }
 @media (min-width: 880px) { .cast { grid-template-columns: repeat(6, 1fr); } }
@@ -228,6 +220,17 @@ p { margin: 0 0 1em; }
 .shot img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .25s; }
 .shot:hover img, .shot:focus-visible img { transform: scale(1.04); }
 .shot:focus-visible { outline: 2px solid var(--gold-light); }
+.shots__more { display: none; }
+@media (max-width: 640px) {
+  .shots--folded .shot:nth-child(n+7) { display: none; }
+  .shots__more {
+    display: block; margin: 14px auto 0; padding: 8px 12px; cursor: pointer;
+    background: none; border: 0; color: var(--concrete-dark);
+    font: 12px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .08em;
+    text-decoration: underline dotted; text-underline-offset: 4px;
+  }
+  .shots__more:hover, .shots__more:focus-visible { color: var(--bright); }
+}
 .shot span {
   position: absolute; left: 0; bottom: 0; padding: 5px 8px;
   background: rgba(13,11,12,.86); color: var(--bright);
@@ -383,5 +386,4 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
   .ticker__run, .amp__scroll span, .badge88 i { animation: none; }
   .amp__scroll span { padding-left: 0; }
   .shot img { transition: none; }
-  .comic__case.is-on, .comic__more { animation: none; }
 }
