@@ -3,47 +3,81 @@
   "use strict";
 
   // ---------------------------------------------------------------- Planches de BD
-  // Les places des cases sont celles du jeu (IntroComic.PAGES : une planche de 640 × 360).
+  // Les cases sont celles du jeu (IntroComic.PAGES et assets/ui/comic_layout.json) : des
+  // quadrilatères sur une planche de 640 × 360, dont l'image est la boîte englobante,
+  // transparente hors de la forme. Le cartouche se colle à son coin, ramené dans la forme.
+  const PAGE_W = 640, PAGE_H = 360;
   const PAGES = [
     [
-      ["p1_c1", 8, 8, 309, 140, "TL", 226, "Cette ville mange ses enfants. J'ai été l'un d'eux. Quinze ans à cogner pour le compte des autres."],
-      ["p1_c2", 323, 8, 309, 140, "BR", 150, "Puis il y a eu Lena. Ensuite, Mia. On ne serre pas le poing avec une main d'enfant dedans."],
-      ["p1_c3", 8, 154, 400, 198, "TL", 200, "Trois ans sans lever la main sur personne. Un boulot de nuit aux entrepôts. Un blouson rouge que Lena m'avait choisi, pour me voir revenir de loin."],
-      ["p1_c4", 414, 154, 218, 198, "TL", 124, "La rue ne rend rien. Elle prête. Un soir, elle est venue se faire payer."],
-    ],
-    [
-      ["p3_c1", 8, 8, 204, 150, "BL", 150, "Sept semaines de plafond. C'est ce qu'on m'a dit au réveil."],
-      ["p3_c2", 218, 8, 204, 150, "BL", 196, "Un flic est passé. « Aucun survivant. Affaire classée. » Il regardait ses chaussures."],
-      ["p3_c3", 428, 8, 204, 150, "TL", 196, "L'hôpital a pris le reste : l'appartement, les économies. On m'a rendu mon blouson."],
-      ["p3_c4", 8, 164, 624, 188, "BR", 316, "Huit heures du matin. Pas d'arme, pas un dollar. Une seule couleur en tête : le violet."],
-    ],
-    [
-      ["m2_c1", 8, 8, 204, 150, "TL", 150, "Le dernier a parlé avant de se taire. Un seul nom : le Baron."],
-      ["m2_c2", 218, 8, 204, 150, "TL", 118, "Tout le monde connaît le Baron. Il tient l'INFERNO, et la rue autour."],
-      ["m2_c3", 428, 8, 204, 150, "BL", 196, "Chapeau, canne, et une armée sur le trottoir. Lui, on ne l'approche pas."],
-      ["m2_c4", 8, 164, 624, 188, "TR", 250, "On disait que l'ordre venait de lui. Ici, on dit beaucoup de choses. J'allais vérifier."],
+      ["p1_c1", [[8, 8], [331, 8], [301.5, 147.7], [8, 159]], "TL", 226, "Cette ville mange ses enfants. J'ai été l'un d'eux. Quinze ans à cogner pour le compte des autres."],
+      ["p1_c2", [[337, 8], [632, 8], [632, 135], [307.5, 147.5]], "BR", 140, "Puis il y a eu Lena. Ensuite, Mia. On ne serre pas le poing avec une main d'enfant dedans."],
+      ["p1_c3", [[8, 165], [395, 150.1], [427, 352], [8, 352]], "TL", 190, "Trois ans sans lever la main sur personne. Un boulot de nuit aux entrepôts. Un blouson rouge que Lena m'avait choisi, pour me voir revenir de loin."],
+      ["p1_c4", [[401, 149.9], [632, 141], [632, 352], [433, 352]], "TL", 118, "La rue ne rend rien. Elle prête. Un soir, elle est venue se faire payer."],
     ],
   ];
   const comic = document.getElementById("comic");
-  const tabs = [...document.querySelectorAll(".comic__tabs [data-page]")];
   let page = 0;
   let step = 0;
   const pct = (value, of) => `${(value / of) * 100}%`;
+  const boxOf = (quad) => {
+    const xs = quad.map((p) => p[0]), ys = quad.map((p) => p[1]);
+    const x = Math.floor(Math.min(...xs)), y = Math.floor(Math.min(...ys));
+    return { x, y, w: Math.ceil(Math.max(...xs)) - x, h: Math.ceil(Math.max(...ys)) - y };
+  };
+  const inside = (quad, x, y) => {
+    let hit = false;
+    for (let i = 0, j = quad.length - 1; i < quad.length; j = i++) {
+      const [xi, yi] = quad[i], [xj, yj] = quad[j];
+      if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) hit = !hit;
+    }
+    return hit;
+  };
+  // Le plus petit décalage qui fait tenir le cartouche (en pixels de planche) dans sa case.
+  function tuck(quad, at, w, h) {
+    const fits = (x, y) => [[x - 2, y - 2], [x + w + 2, y - 2], [x - 2, y + h + 2], [x + w + 2, y + h + 2]]
+      .every(([px, py]) => inside(quad, px, py));
+    for (let reach = 0; reach < 120; reach++) {
+      let best = null;
+      for (let dy = -reach; dy <= reach; dy++) {
+        for (let dx = -reach; dx <= reach; dx++) {
+          if (Math.max(Math.abs(dx), Math.abs(dy)) !== reach) continue;
+          if ((!best || dx * dx + dy * dy < best[0] * best[0] + best[1] * best[1]) && fits(at[0] + dx, at[1] + dy)) best = [dx, dy];
+        }
+      }
+      if (best) return [at[0] + best[0], at[1] + best[1]];
+    }
+    return at;
+  }
+  function placeCaptions() {
+    const scale = comic.clientWidth / PAGE_W;
+    if (!scale) return;
+    comic.querySelectorAll(".comic__case").forEach((box, i) => {
+      const [, quad, corner] = PAGES[page][i];
+      const r = boxOf(quad);
+      const cap = box.querySelector(".comic__cap");
+      const w = cap.offsetWidth / scale, h = cap.offsetHeight / scale;
+      let at = [r.x + 4, r.y + 4];
+      if (corner[1] === "R") at[0] = r.x + r.w - 4 - w;
+      if (corner[0] === "B") at[1] = r.y + r.h - 4 - h;
+      at = tuck(quad, at, w, h);
+      cap.style.left = pct(at[0] - r.x, r.w);
+      cap.style.top = pct(at[1] - r.y, r.h);
+    });
+  }
 
   function drawPage(index) {
     page = index;
     step = 0;
     comic.textContent = "";
-    PAGES[page].forEach(([image, x, y, w, h, corner, width, text]) => {
+    PAGES[page].forEach(([image, quad, , width, text]) => {
+      const r = boxOf(quad);
       const box = document.createElement("figure");
       box.className = "comic__case";
-      Object.assign(box.style, { left: pct(x, 640), top: pct(y, 360), width: pct(w, 640), height: pct(h, 360) });
+      Object.assign(box.style, { left: pct(r.x, PAGE_W), top: pct(r.y, PAGE_H), width: pct(r.w, PAGE_W), height: pct(r.h, PAGE_H) });
       const cap = document.createElement("figcaption");
       cap.className = "comic__cap";
       cap.textContent = text;
-      cap.style.maxWidth = pct(width, w);
-      cap.style[corner[0] === "T" ? "top" : "bottom"] = "4%";
-      cap.style[corner[1] === "L" ? "left" : "right"] = `${(6 / w) * 100}%`;
+      cap.style.maxWidth = pct(width, r.w);
       box.innerHTML = `<img src="assets/comic/${image}.webp" alt="" draggable="false">`;
       box.append(cap);
       comic.append(box);
@@ -52,7 +86,7 @@
     more.className = "comic__more";
     more.textContent = "▶";
     comic.append(more);
-    tabs.forEach((tab, i) => tab.setAttribute("aria-selected", String(i === page)));
+    placeCaptions();
     advance();
   }
   function advance() {
@@ -68,7 +102,8 @@
   comic.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") { event.preventDefault(); advance(); }
   });
-  tabs.forEach((tab, i) => tab.addEventListener("click", () => drawPage(i)));
+  new ResizeObserver(placeCaptions).observe(comic);
+  if (document.fonts) document.fonts.ready.then(placeCaptions);
   drawPage(0);
 
   // ---------------------------------------------------------------- Captures
