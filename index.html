@@ -18,10 +18,11 @@
   <a class="bar__logo" href="#top"><img src="assets/img/logo.png" alt="Grim Streets" width="229" height="137"></a>
   <nav class="bar__nav" aria-label="Sections">
     <a href="#ville">La ville</a>
+    <a href="#captures">Captures</a>
+    <a href="#programme">Le jeu</a>
+    <a href="#bandes">Les bandes</a>
     <a href="#recit">L'histoire</a>
     <a href="#boite">La boîte</a>
-    <a href="#captures">Captures</a>
-    <a href="#bandes">Les bandes</a>
     <a href="#bo">La BO</a>
   </nav>
   <a class="btn btn--small" href="#jouer">Télécharger</a>
@@ -67,59 +68,6 @@
     <figure class="frame">
       <img data-shot="0" src="assets/shots/01.webp" alt="Une rue de nuit sous la pluie, néons et flaques" loading="lazy" width="1920" height="1080">
     </figure>
-  </div>
-</section>
-
-<section class="block block--dark" id="recit">
-  <h2 class="title"><img src="assets/titles/recit.png" alt="L'histoire en cases" width="128" height="7"></h2>
-  <div class="split split--comic">
-    <div class="prose">
-      <p class="lead">Pas de cinématique&nbsp;: l'histoire se lit en planches, comme un roman graphique, case après case, avec la voix de Ray dans les cartouches.</p>
-      <p>Une planche ouvre la partie, une autre chaque grande mission. Entre deux, c'est vous qui écrivez la suite, à coups de batte.</p>
-      <div class="comic__tabs" role="tablist" aria-label="Planches">
-        <button type="button" role="tab" data-page="0" aria-selected="true">Planche I · Avant</button>
-        <button type="button" role="tab" data-page="1" aria-selected="false">Planche II · Après</button>
-        <button type="button" role="tab" data-page="2" aria-selected="false">Mission 2 · Le Baron</button>
-      </div>
-      <p class="hint hint--flat">Cliquez sur la planche pour la case suivante.</p>
-    </div>
-    <div class="comic" id="comic" tabindex="0" role="button" aria-label="Planche de bande dessinée : case suivante"></div>
-  </div>
-
-  <h3 class="title title--sub"><img src="assets/titles/casting.png" alt="Les gueules" width="75" height="7"></h3>
-  <ul class="cast">
-    <li><img src="assets/cast/ray.webp" alt="" loading="lazy" width="340" height="668"><b>Ray Maddox</b><span>«&nbsp;Mad Dog&nbsp;», pour ceux qui s'en souviennent. Trois ans sans lever la main sur personne.</span></li>
-    <li><img src="assets/cast/lena.webp" alt="" loading="lazy" width="340" height="668"><b>Lena</b><span>Elle lui avait choisi le blouson rouge. Pour le voir revenir de loin.</span></li>
-    <li><img src="assets/cast/mia.webp" alt="" loading="lazy" width="340" height="668"><b>Mia</b><span>Huit ans. Elle dessinait des maisons avec un soleil dans le coin.</span></li>
-    <li><img src="assets/cast/sirop.webp" alt="" loading="lazy" width="340" height="668"><b>Un Sirop</b><span>Sweat violet, foulard noir. Ils étaient plusieurs, ce soir-là.</span></li>
-    <li><img src="assets/cast/kowalski.webp" alt="" loading="lazy" width="340" height="668"><b>Kowalski</b><span>Inspecteur. A classé l'affaire en une semaine. Boit au bar d'en face.</span></li>
-    <li><img src="assets/cast/baron.webp" alt="" loading="lazy" width="340" height="668"><b>Le Baron</b><span>Chapeau, canne, et une armée sur le trottoir.</span></li>
-  </ul>
-</section>
-
-<section class="block" id="boite">
-  <h2 class="title"><img src="assets/titles/boite.png" alt="L'édition Big Box" width="114" height="7"></h2>
-  <div class="split split--box">
-    <figure class="box">
-      <img id="box-img" src="assets/img/bigbox.webp" alt="La boîte en carton de Grim Streets, comme en 1998" loading="lazy" width="1400" height="1400">
-      <button class="btn btn--ghost box__flip" id="box-flip" type="button" aria-pressed="false">↻ Retourner la boîte</button>
-      <figcaption>Boîte carton grand format.<br>Notice de 48 pages non comprise, boîte non plus.</figcaption>
-    </figure>
-    <div class="back">
-      <p class="back__lead">Comme au bon vieux temps&nbsp;: une grosse boîte, un petit disque, et des promesses au dos.</p>
-      <ul class="back__list">
-        <li><b>Une ville entière</b>, régénérée à chaque partie&nbsp;: trente îlots, quatre-vingts lieux où entrer, des étages à monter.</li>
-        <li><b>Du butin à la Diablo</b>&nbsp;: armes, tenues, bijoux et babioles en quatre qualités, du «&nbsp;de caniveau&nbsp;» au légendaire nommé.</li>
-        <li><b>Sept familles de compétences</b>, du coup de boule au cocktail Molotov en passant par les pouvoirs psychiques.</li>
-        <li><b>Un cycle jour-nuit</b>&nbsp;: le jour aux bandes, la nuit au culte, l'aube aux survivants.</li>
-        <li><b>Le Purgatoire</b>&nbsp;: tous ceux que vous avez tués vous y attendent. Tous.</li>
-      </ul>
-      <ul class="seals" aria-label="Macarons">
-        <li class="seal seal--red">16+</li>
-        <li class="seal seal--gold">640<small>× 360</small></li>
-        <li class="seal seal--paper">1<small>CD-ROM</small></li>
-      </ul>
-    </div>
   </div>
 </section>
 
@@ -190,6 +138,59 @@
       <p>Des robes, des bougies, des larbins de lave. De jour, il n'y a rien à voir. C'est bien le problème.</p>
       <p class="gang__boss"><img src="assets/gangs/high_priest.png" alt="" width="28" height="28"> Le grand prêtre</p>
     </article>
+  </div>
+</section>
+
+<section class="block" id="recit">
+  <h2 class="title"><img src="assets/titles/recit.png" alt="L'histoire en cases" width="128" height="7"></h2>
+  <div class="split split--comic">
+    <div class="prose">
+      <p class="lead">Pas de cinématique&nbsp;: l'histoire se lit en planches, comme un roman graphique, case après case, avec la voix de Ray dans les cartouches.</p>
+      <p>Une planche ouvre la partie, une autre chaque grande mission. Entre deux, c'est vous qui écrivez la suite, à coups de batte.</p>
+      <div class="comic__tabs" role="tablist" aria-label="Planches">
+        <button type="button" role="tab" data-page="0" aria-selected="true">Planche I · Avant</button>
+        <button type="button" role="tab" data-page="1" aria-selected="false">Planche II · Après</button>
+        <button type="button" role="tab" data-page="2" aria-selected="false">Mission 2 · Le Baron</button>
+      </div>
+      <p class="hint hint--flat">Cliquez sur la planche pour la case suivante.</p>
+    </div>
+    <div class="comic" id="comic" tabindex="0" role="button" aria-label="Planche de bande dessinée : case suivante"></div>
+  </div>
+
+  <h3 class="title title--sub"><img src="assets/titles/casting.png" alt="Les gueules" width="75" height="7"></h3>
+  <ul class="cast">
+    <li><img src="assets/cast/ray.webp" alt="" loading="lazy" width="340" height="668"><b>Ray Maddox</b><span>«&nbsp;Mad Dog&nbsp;», pour ceux qui s'en souviennent. Trois ans sans lever la main sur personne.</span></li>
+    <li><img src="assets/cast/lena.webp" alt="" loading="lazy" width="340" height="668"><b>Lena</b><span>Elle lui avait choisi le blouson rouge. Pour le voir revenir de loin.</span></li>
+    <li><img src="assets/cast/mia.webp" alt="" loading="lazy" width="340" height="668"><b>Mia</b><span>Huit ans. Elle dessinait des maisons avec un soleil dans le coin.</span></li>
+    <li><img src="assets/cast/sirop.webp" alt="" loading="lazy" width="340" height="668"><b>Un Sirop</b><span>Sweat violet, foulard noir. Ils étaient plusieurs, ce soir-là.</span></li>
+    <li><img src="assets/cast/kowalski.webp" alt="" loading="lazy" width="340" height="668"><b>Kowalski</b><span>Inspecteur. A classé l'affaire en une semaine. Boit au bar d'en face.</span></li>
+    <li><img src="assets/cast/baron.webp" alt="" loading="lazy" width="340" height="668"><b>Le Baron</b><span>Chapeau, canne, et une armée sur le trottoir.</span></li>
+  </ul>
+</section>
+
+<section class="block block--dark" id="boite">
+  <h2 class="title"><img src="assets/titles/boite.png" alt="L'édition Big Box" width="114" height="7"></h2>
+  <div class="split split--box">
+    <figure class="box">
+      <img id="box-img" src="assets/img/bigbox.webp" alt="La boîte en carton de Grim Streets, comme en 1998" loading="lazy" width="1400" height="1400">
+      <button class="btn btn--ghost box__flip" id="box-flip" type="button" aria-pressed="false">↻ Retourner la boîte</button>
+      <figcaption>Boîte carton grand format.<br>Notice de 48 pages non comprise, boîte non plus.</figcaption>
+    </figure>
+    <div class="back">
+      <p class="back__lead">Comme au bon vieux temps&nbsp;: une grosse boîte, un petit disque, et des promesses au dos.</p>
+      <ul class="back__list">
+        <li><b>Une ville entière</b>, régénérée à chaque partie&nbsp;: trente îlots, quatre-vingts lieux où entrer, des étages à monter.</li>
+        <li><b>Du butin à la Diablo</b>&nbsp;: armes, tenues, bijoux et babioles en quatre qualités, du «&nbsp;de caniveau&nbsp;» au légendaire nommé.</li>
+        <li><b>Sept familles de compétences</b>, du coup de boule au cocktail Molotov en passant par les pouvoirs psychiques.</li>
+        <li><b>Un cycle jour-nuit</b>&nbsp;: le jour aux bandes, la nuit au culte, l'aube aux survivants.</li>
+        <li><b>Le Purgatoire</b>&nbsp;: tous ceux que vous avez tués vous y attendent. Tous.</li>
+      </ul>
+      <ul class="seals" aria-label="Macarons">
+        <li class="seal seal--red">16+</li>
+        <li class="seal seal--gold">640<small>× 360</small></li>
+        <li class="seal seal--paper">1<small>CD-ROM</small></li>
+      </ul>
+    </div>
   </div>
 </section>
 
