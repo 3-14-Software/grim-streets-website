@@ -18,6 +18,7 @@
   <a class="bar__logo" href="#top"><img src="assets/img/logo.png" alt="Grim Streets" width="229" height="137"></a>
   <nav class="bar__nav" aria-label="Sections">
     <a href="#ville">La ville</a>
+    <a href="#recit">L'histoire</a>
     <a href="#boite">La boîte</a>
     <a href="#captures">Captures</a>
     <a href="#bandes">Les bandes</a>
@@ -58,7 +59,7 @@
   <h2 class="title"><img src="assets/titles/ville.png" alt="Bienvenue en ville" width="121" height="7"></h2>
   <div class="split">
     <div class="prose">
-      <p class="lead">Ray Maddox avait raccroché. Puis on a tué sa femme, et sa fille a disparu. Il sort de l'hôpital sans un dollar, avec un blouson râpé et une liste de noms à écrire.</p>
+      <p class="lead">Ray Maddox avait raccroché. Puis on a tué sa femme et sa petite fille. Il sort de l'hôpital sans un dollar, avec un blouson râpé et une liste de noms à écrire.</p>
       <p>Grim Streets transpose le hack'n'slash à la souris dans une métropole américaine contemporaine&nbsp;: gratte-ciel, ruelles, parkings, boîtes de nuit, quais sous la pluie. On clique, on cogne, on ramasse, on recommence — contre des bandes qui se disputent chaque îlot, une police qui n'oublie rien, et un culte qui ne trace ses cercles qu'à la nuit tombée.</p>
       <p>Le surnaturel ne domine jamais&nbsp;: l'enfer reste une menace souterraine. Les hommes font déjà très bien le travail eux-mêmes.</p>
       <blockquote class="ray">«&nbsp;Ils ont classé l'affaire en trois semaines. Moi, je ne classe rien.&nbsp;»</blockquote>
@@ -69,7 +70,34 @@
   </div>
 </section>
 
-<section class="block block--dark" id="boite">
+<section class="block block--dark" id="recit">
+  <h2 class="title"><img src="assets/titles/recit.png" alt="L'histoire en cases" width="128" height="7"></h2>
+  <div class="split split--comic">
+    <div class="prose">
+      <p class="lead">Pas de cinématique&nbsp;: l'histoire se lit en planches, comme un roman graphique, case après case, avec la voix de Ray dans les cartouches.</p>
+      <p>Une planche ouvre la partie, une autre chaque grande mission. Entre deux, c'est vous qui écrivez la suite, à coups de batte.</p>
+      <div class="comic__tabs" role="tablist" aria-label="Planches">
+        <button type="button" role="tab" data-page="0" aria-selected="true">Planche I · Avant</button>
+        <button type="button" role="tab" data-page="1" aria-selected="false">Planche II · Après</button>
+        <button type="button" role="tab" data-page="2" aria-selected="false">Mission 2 · Le Baron</button>
+      </div>
+      <p class="hint hint--flat">Cliquez sur la planche pour la case suivante.</p>
+    </div>
+    <div class="comic" id="comic" tabindex="0" role="button" aria-label="Planche de bande dessinée : case suivante"></div>
+  </div>
+
+  <h3 class="title title--sub"><img src="assets/titles/casting.png" alt="Les gueules" width="75" height="7"></h3>
+  <ul class="cast">
+    <li><img src="assets/cast/ray.webp" alt="" loading="lazy" width="340" height="668"><b>Ray Maddox</b><span>«&nbsp;Mad Dog&nbsp;», pour ceux qui s'en souviennent. Trois ans sans lever la main sur personne.</span></li>
+    <li><img src="assets/cast/lena.webp" alt="" loading="lazy" width="340" height="668"><b>Lena</b><span>Elle lui avait choisi le blouson rouge. Pour le voir revenir de loin.</span></li>
+    <li><img src="assets/cast/mia.webp" alt="" loading="lazy" width="340" height="668"><b>Mia</b><span>Huit ans. Elle dessinait des maisons avec un soleil dans le coin.</span></li>
+    <li><img src="assets/cast/sirop.webp" alt="" loading="lazy" width="340" height="668"><b>Un Sirop</b><span>Sweat violet, foulard noir. Ils étaient plusieurs, ce soir-là.</span></li>
+    <li><img src="assets/cast/kowalski.webp" alt="" loading="lazy" width="340" height="668"><b>Kowalski</b><span>Inspecteur. A classé l'affaire en une semaine. Boit au bar d'en face.</span></li>
+    <li><img src="assets/cast/baron.webp" alt="" loading="lazy" width="340" height="668"><b>Le Baron</b><span>Chapeau, canne, et une armée sur le trottoir.</span></li>
+  </ul>
+</section>
+
+<section class="block" id="boite">
   <h2 class="title"><img src="assets/titles/boite.png" alt="L'édition Big Box" width="114" height="7"></h2>
   <div class="split split--box">
     <figure class="box">
@@ -87,51 +115,51 @@
         <li><b>Le Purgatoire</b>&nbsp;: tous ceux que vous avez tués vous y attendent. Tous.</li>
       </ul>
       <ul class="seals" aria-label="Macarons">
-        <li class="seal seal--red">1<small>CD-ROM</small></li>
+        <li class="seal seal--red">16+</li>
         <li class="seal seal--gold">640<small>× 360</small></li>
-        <li class="seal seal--steel">16+<small>déconseillé</small></li>
+        <li class="seal seal--paper">1<small>CD-ROM</small></li>
       </ul>
     </div>
   </div>
 </section>
 
-<section class="block" id="captures">
+<section class="block block--dark" id="captures">
   <h2 class="title"><img src="assets/titles/captures.png" alt="Captures d'écran" width="110" height="7"></h2>
   <p class="hint">Cliquez pour agrandir. Rendu interne 640 × 360, agrandi au pixel près.</p>
   <div class="shots" id="shots"></div>
 </section>
 
-<section class="block block--dark" id="programme">
+<section class="block" id="programme">
   <h2 class="title"><img src="assets/titles/programme.png" alt="Au programme" width="84" height="7"></h2>
   <div class="cards">
     <article class="win">
       <h3 class="win__bar">COMBAT.EXE</h3>
-      <div class="win__body"><p>Clic pour frapper, clic maintenu pour enchaîner, clic droit pour la technique. Arrêt sur image, secousse, sang sur les murs&nbsp;: chaque coup pèse.</p></div>
+      <div class="win__body"><p>Ray sort de l'hôpital les poings nus. Le premier voyou qu'il couche lui laisse sa batte&nbsp;; un soir, le grand prêtre lui laissera son sabre. Entre les deux, beaucoup de murs à repeindre en rouge.</p></div>
     </article>
     <article class="win">
       <h3 class="win__bar">TERRITOIRE.EXE</h3>
-      <div class="win__body"><p>Rondes, raids au crépuscule, rixes à la frontière, îlots repeints à la bombe. Le quartier bouge sans vous — et rarement dans votre sens.</p></div>
+      <div class="win__body"><p>Vous dormez huit heures à l'hôtel. Au réveil, les Sirops ont pris le parking, un gamin repeint déjà le mur à la bombe, et la ronde qui vous ignorait hier vous attend au coin. Personne ne vous a demandé votre avis.</p></div>
     </article>
     <article class="win">
       <h3 class="win__bar">POLICE.EXE</h3>
-      <div class="win__body"><p>Un témoin, une étoile. Cinq étoiles, le SWAT. Le chien, lui, vous retrouve même caché&nbsp;: payez votre caution ou courez de face.</p></div>
+      <div class="win__body"><p>La passante tend le bras vers vous avant de détaler. Huit secondes plus tard, la sirène. À deux étoiles arrive un berger allemand qui ne perd jamais une piste&nbsp;: abattez-le, ou passez à la caisse du bureau des cautions. À cinq, des boucliers.</p></div>
     </article>
     <article class="win">
       <h3 class="win__bar">COMMERCES.EXE</h3>
-      <div class="win__body"><p>Prêteur sur gages, armurier, tatoueur, voyante, diner, casino, banque. Tout s'achète, tout se vend, tout se braque.</p></div>
+      <div class="win__body"><p>Le prêteur rachète votre katana, la voyante vos cornes de succube, le diner vous recoud mieux que l'hôpital pour quinze dollars. Et quand la caisse vous fait de l'œil, une batte suffit à négocier&nbsp;— le commerçant, lui, appelle les flics.</p></div>
     </article>
     <article class="win">
       <h3 class="win__bar">CULTE.EXE</h3>
-      <div class="win__body"><p>Trois cercles à éteindre la même nuit pour faire venir le grand prêtre. Tombez devant lui, et tout est à refaire.</p></div>
+      <div class="win__body"><p>À dix-neuf heures, des types en robe traversent la rue au pas, bougies en main. À dix-neuf heures cinq, il y a un pentacle dans la cour de l'entrepôt et des choses qui en sortent. Éteignez les trois cercles avant l'aube&nbsp;: quelqu'un viendra vous remercier, sabre au clair.</p></div>
     </article>
     <article class="win">
       <h3 class="win__bar">VIE_DE_QUARTIER.EXE</h3>
-      <div class="win__body"><p>Passants qui causent, voyous qui jouent aux dés, fêtards refoulés par le videur, chats qui guettent les pigeons. Sous la pluie, tout le monde court.</p></div>
+      <div class="win__body"><p>Deux passants parlent de la pluie, puis du type en caleçon qui vient de passer&nbsp;— vous. Le videur refoule un fêtard, un chat guette les pigeons, un voyou s'ennuie sur un banc. La ville n'a pas besoin de vous pour vivre.</p></div>
     </article>
   </div>
 </section>
 
-<section class="block" id="bandes">
+<section class="block block--dark" id="bandes">
   <h2 class="title"><img src="assets/titles/bandes.png" alt="Qui tient la rue" width="104" height="7"></h2>
   <div class="gangs">
     <article class="gang gang--sirops">
@@ -165,7 +193,7 @@
   </div>
 </section>
 
-<section class="block block--dark" id="bo">
+<section class="block" id="bo">
   <h2 class="title"><img src="assets/titles/bo.png" alt="La bande originale" width="121" height="7"></h2>
   <div class="split">
     <div class="prose">
@@ -177,7 +205,7 @@
   </div>
 </section>
 
-<section class="block" id="jouer">
+<section class="block block--dark" id="jouer">
   <h2 class="title"><img src="assets/titles/jouer.png" alt="Télécharger le jeu" width="121" height="7"></h2>
   <div class="split split--dl">
     <div class="dl">

@@ -2,6 +2,75 @@
 (() => {
   "use strict";
 
+  // ---------------------------------------------------------------- Planches de BD
+  // Les places des cases sont celles du jeu (IntroComic.PAGES : une planche de 640 × 360).
+  const PAGES = [
+    [
+      ["p1_c1", 8, 8, 309, 140, "TL", 226, "Cette ville mange ses enfants. J'ai été l'un d'eux. Quinze ans à cogner pour le compte des autres."],
+      ["p1_c2", 323, 8, 309, 140, "BR", 150, "Puis il y a eu Lena. Ensuite, Mia. On ne serre pas le poing avec une main d'enfant dedans."],
+      ["p1_c3", 8, 154, 400, 198, "TL", 200, "Trois ans sans lever la main sur personne. Un boulot de nuit aux entrepôts. Un blouson rouge que Lena m'avait choisi, pour me voir revenir de loin."],
+      ["p1_c4", 414, 154, 218, 198, "TL", 124, "La rue ne rend rien. Elle prête. Un soir, elle est venue se faire payer."],
+    ],
+    [
+      ["p3_c1", 8, 8, 204, 150, "BL", 150, "Sept semaines de plafond. C'est ce qu'on m'a dit au réveil."],
+      ["p3_c2", 218, 8, 204, 150, "BL", 196, "Un flic est passé. « Aucun survivant. Affaire classée. » Il regardait ses chaussures."],
+      ["p3_c3", 428, 8, 204, 150, "TL", 196, "L'hôpital a pris le reste : l'appartement, les économies. On m'a rendu mon blouson."],
+      ["p3_c4", 8, 164, 624, 188, "BR", 316, "Huit heures du matin. Pas d'arme, pas un dollar. Une seule couleur en tête : le violet."],
+    ],
+    [
+      ["m2_c1", 8, 8, 204, 150, "TL", 150, "Le dernier a parlé avant de se taire. Un seul nom : le Baron."],
+      ["m2_c2", 218, 8, 204, 150, "TL", 118, "Tout le monde connaît le Baron. Il tient l'INFERNO, et la rue autour."],
+      ["m2_c3", 428, 8, 204, 150, "BL", 196, "Chapeau, canne, et une armée sur le trottoir. Lui, on ne l'approche pas."],
+      ["m2_c4", 8, 164, 624, 188, "TR", 250, "On disait que l'ordre venait de lui. Ici, on dit beaucoup de choses. J'allais vérifier."],
+    ],
+  ];
+  const comic = document.getElementById("comic");
+  const tabs = [...document.querySelectorAll(".comic__tabs [data-page]")];
+  let page = 0;
+  let step = 0;
+  const pct = (value, of) => `${(value / of) * 100}%`;
+
+  function drawPage(index) {
+    page = index;
+    step = 0;
+    comic.textContent = "";
+    PAGES[page].forEach(([image, x, y, w, h, corner, width, text]) => {
+      const box = document.createElement("figure");
+      box.className = "comic__case";
+      Object.assign(box.style, { left: pct(x, 640), top: pct(y, 360), width: pct(w, 640), height: pct(h, 360) });
+      const cap = document.createElement("figcaption");
+      cap.className = "comic__cap";
+      cap.textContent = text;
+      cap.style.maxWidth = pct(width, w);
+      cap.style[corner[0] === "T" ? "top" : "bottom"] = "4%";
+      cap.style[corner[1] === "L" ? "left" : "right"] = `${(6 / w) * 100}%`;
+      box.innerHTML = `<img src="assets/comic/${image}.webp" alt="" draggable="false">`;
+      box.append(cap);
+      comic.append(box);
+    });
+    const more = document.createElement("span");
+    more.className = "comic__more";
+    more.textContent = "▶";
+    comic.append(more);
+    tabs.forEach((tab, i) => tab.setAttribute("aria-selected", String(i === page)));
+    advance();
+  }
+  function advance() {
+    const cases = comic.querySelectorAll(".comic__case");
+    if (step >= cases.length) {
+      drawPage((page + 1) % PAGES.length);
+      return;
+    }
+    cases[step].classList.add("is-on");
+    step += 1;
+  }
+  comic.addEventListener("click", advance);
+  comic.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") { event.preventDefault(); advance(); }
+  });
+  tabs.forEach((tab, i) => tab.addEventListener("click", () => drawPage(i)));
+  drawPage(0);
+
   // ---------------------------------------------------------------- Captures
   const SHOTS = [
     ["01", "Minuit, sous la pluie"],
