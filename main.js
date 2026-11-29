@@ -73,18 +73,18 @@
 
   // ---------------------------------------------------------------- Captures
   const SHOTS = [
-    ["01", "Minuit, sous la pluie"],
-    ["02", "Coup circulaire au parking"],
-    ["03", "Le cercle de l'entrepôt"],
-    ["04", "La piste de l'INFERNO"],
-    ["05", "Le Purgatoire"],
-    ["06", "Raid sur le parking"],
-    ["07", "Le sac, façon Diablo"],
-    ["08", "Cinq étoiles, dernière sommation"],
-    ["09", "Le square, à midi"],
+    ["09", "Le square à midi"],
     ["10", "Les quais au crépuscule"],
     ["11", "L'hôpital, point de départ"],
     ["12", "La carte de la ville"],
+    ["05", "Le Purgatoire"],
+    ["06", "Raid sur le parking"],
+    ["07", "Le sac"],
+    ["08", "Dernière sommation"],
+    ["01", "Courses de minuit"],
+    ["02", "Baston sous la pluie"],
+    ["03", "Le cercle de l'entrepôt"],
+    ["04", "La piste de l'INFERNO"],
   ];
 
   const grid = document.getElementById("shots");
@@ -124,7 +124,11 @@
 
   document.addEventListener("click", (event) => {
     const target = event.target.closest("[data-shot]");
-    if (target) open(Number(target.dataset.shot), target.closest("button") || target);
+    if (!target) return;
+    // Une image hors de la galerie retrouve sa capture par son fichier : l'ordre peut changer.
+    const file = target.tagName === "IMG" && target.getAttribute("src").match(/shots\/(\d+)\.webp/);
+    const index = file ? SHOTS.findIndex(([id]) => id === file[1]) : -1;
+    open(index >= 0 ? index : Number(target.dataset.shot), target.closest("button") || target);
   });
   viewer.addEventListener("click", (event) => {
     if (event.target.closest(".viewer__nav--prev")) show(shown - 1);
