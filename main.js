@@ -92,15 +92,15 @@
     ["09", "Le square à midi"],
     ["10", "Les quais au crépuscule"],
     ["11", "L'hôpital, point de départ"],
-    ["07", "Le sac"],
+    ["04", "La piste de l'INFERNO"],
     ["05", "Le Purgatoire"],
-    ["06", "Raid sur le parking"],
+    ["07", "Le sac"],
     ["12", "La carte de la ville"],
+    ["06", "Raid sur le parking"],
     ["08", "Dernière sommation"],
     ["01", "Courses de minuit"],
     ["02", "Baston sous la pluie"],
     ["03", "Le cercle de l'entrepôt"],
-    ["04", "La piste de l'INFERNO"],
   ];
 
   const grid = document.getElementById("shots");
