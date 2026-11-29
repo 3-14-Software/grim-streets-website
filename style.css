@@ -157,6 +157,9 @@ p { margin: 0 0 1em; }
 /* La boîte */
 .box { margin: 0; text-align: center; }
 .box img { width: min(520px, 100%); margin: 0 auto; filter: drop-shadow(0 30px 30px rgba(0,0,0,.6)); }
+.box img { transition: transform .16s ease-in; cursor: pointer; }
+.box img.is-turning { transform: scaleX(0); }
+.box__flip { margin-top: 6px; }
 .box figcaption { margin-top: 10px; color: var(--concrete-dark); font: 12px/1.4 var(--mono); }
 .back__lead { font-size: 1.16em; }
 .back__list { margin: 0 0 26px; padding: 0; list-style: none; color: var(--concrete); }

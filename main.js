@@ -69,6 +69,26 @@
     if (event.key === "ArrowRight") show(shown + 1);
   });
 
+  // ------------------------------------------------------------------ Boîte
+  // On la retourne comme en magasin : la tranche passe, l'autre face paraît.
+  const boxImg = document.getElementById("box-img");
+  const boxFlip = document.getElementById("box-flip");
+  new Image().src = "assets/img/bigbox_back.webp";
+  let boxBack = false;
+  function flipBox() {
+    boxBack = !boxBack;
+    boxImg.classList.add("is-turning");
+    setTimeout(() => {
+      boxImg.src = `assets/img/${boxBack ? "bigbox_back" : "bigbox"}.webp`;
+      boxImg.alt = boxBack ? "Le dos de la boîte : captures, arguments, configuration requise" : "La boîte en carton de Grim Streets, comme en 1998";
+      boxImg.classList.remove("is-turning");
+    }, 170);
+    boxFlip.setAttribute("aria-pressed", String(boxBack));
+    boxFlip.textContent = boxBack ? "↻ Voir la face avant" : "↻ Retourner la boîte";
+  }
+  boxFlip.addEventListener("click", flipBox);
+  boxImg.addEventListener("click", flipBox);
+
   // ---------------------------------------------------------- Téléchargement
   // Tant que la première version n'est pas publiée, les boutons ne mènent nulle part :
   // retirer la classe « prerelease » du <body> les allume.
