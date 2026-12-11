@@ -210,6 +210,8 @@
     ["comic", "Rainy Night Loop", "Les planches de BD", "3:28"],
     ["inferno", "Inferno Loop", "La piste de l'INFERNO, 123 BPM", "3:13"],
     ["borrowed_light", "Borrowed Light", "Opaline, sur la scène de l'INFERNO", "4:37"],
+    ["turf_law", "Turf Law", "Les grands combats, 101 BPM", "2:46"],
+    ["five_stars", "Five Stars", "La police aux trousses", "3:08"],
     ["purgatory", "Dungeon Crawl", "Le Purgatoire", "4:19"],
   ];
 
