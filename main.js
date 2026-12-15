@@ -114,7 +114,7 @@
     ["22", "La salle de boxe", "La salle de boxe\u00a0: Ray au comptoir du coach, des boxeurs sur le ring\u00a0; à côté, la pizzeria"],
     ["23", "Le repaire des Caïmans", "Le repaire des Caïmans, la nuit\u00a0: le diner, son enseigne EAT et la bande en vert devant"],
     ["24", "Le Purgatoire", "Le Purgatoire\u00a0: la ville en enfer, sol fendu de lave, pentagrammes et voitures en flammes"],
-    ["25", "L'inventaire", "L'inventaire\u00a0: gilet pare-balles et santiags portés, katana et pistolet-mitrailleur, le sac plein"],
+    ["25", "L'inventaire", "L'inventaire\u00a0: Ray tout en légendaires, de la casquette aux santiags, la Canne du Baron en main, et de quoi tenir la nuit dans le sac"],
     ["26", "Chez l'armurier", "Le comptoir de l'armurerie\u00a0: pistolets, pistolets-mitrailleurs, fusils et boîtes de balles en rayon, le fusil à pompe en vitrine à 380\u00a0$, et en face un sac plein de vêtements, de soins et d'armes"],
     ["27", "Le journal", "Le journal\u00a0: les chapitres de l'histoire déjà vécus, et une prime de l'agent de cautions sur la tête de Rico la Seringue, un Sirop qui se tient à la station"],
     ["28", "Les compétences", "Les compétences d'un Ray de niveau 12\u00a0: sept familles, vingt techniques connues sur quarante et une, la bagarre presque complète et six raccourcis en place"],
