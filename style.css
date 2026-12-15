@@ -169,7 +169,7 @@ p { margin: 0 0 1em; }
 .cast { list-style: none; padding: 0; margin: 0 auto; display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
 @media (min-width: 560px) { .cast { grid-template-columns: repeat(4, 1fr); } }
 .cast li { background: #cdcdcd; color: var(--ink); display: grid; grid-template-rows: auto auto 1fr; box-shadow: 6px 6px 0 rgba(0,0,0,.45); }
-.cast img { width: 100%; aspect-ratio: 340 / 560; object-fit: cover; object-position: 50% 30%; }
+.cast img { width: 100%; aspect-ratio: 380 / 570; object-fit: contain; }
 .cast b { background: var(--ink); color: var(--bright); padding: 8px 10px 6px; font: 700 15px/1.1 "Comic Neue", "Comic Sans MS", var(--sans); text-transform: uppercase; }
 .cast span { background: var(--ink); color: var(--concrete); padding: 0 10px 12px; font-size: 13px; line-height: 1.4; }
 
