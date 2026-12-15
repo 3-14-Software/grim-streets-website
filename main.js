@@ -101,7 +101,7 @@
     ["09", "Cinq étoiles", "Cinq étoiles de recherche\u00a0: un agent du SWAT au bouclier et le chien de l'escouade passent à l'attaque dans un carrefour de nuit"],
     ["10", "La voie ferrée", "La voie ferrée à l'ouest de la ville, un matin\u00a0: wagons de marchandises, citerne, grillage et talus"],
     ["11", "L'hôpital", "L'hôpital\u00a0: la salle d'attente, l'accueil où Ray se présente, les lits des urgences et l'ambulance garée devant"],
-    ["12", "Au volant", "Au volant d'un coupé rouge volé, la police aux trousses, une voiture de patrouille en travers de la route"],
+    ["12", "Au volant", "Au volant d'un coupé rouge volé, la police aux trousses, en plein virage au carrefour"],
     ["13", "Les bateaux du port", "Un ponton du port en fin de matinée\u00a0: un pneumatique orange et une barque amarrés, une bouée rouge au large"],
     ["14", "Explosion", "Une voiture de police explose devant le commissariat, de nuit, dans une boule de feu"],
     ["15", "Le casino", "Les salles du casino, la nuit\u00a0: machines à sous, roulette, tables de jeu, bar et caisse, et Ray au milieu des joueurs"],
