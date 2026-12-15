@@ -88,28 +88,35 @@
   drawPage(0);
 
   // ---------------------------------------------------------------- Captures
+  // [fichier, légende, texte alternatif] ; l'ordre est celui de la galerie.
   const SHOTS = [
-    ["09", "Le square à midi"],
-    ["10", "Les quais au crépuscule"],
-    ["11", "L'hôpital, point de départ"],
-    ["04", "La piste de l'INFERNO"],
-    ["05", "Le Purgatoire"],
-    ["07", "Le sac"],
-    ["12", "La carte de la ville"],
-    ["06", "Raid sur le parking"],
-    ["08", "Dernière sommation"],
-    ["01", "Courses de minuit"],
-    ["02", "Baston sous la pluie"],
-    ["03", "Le cercle de l'entrepôt"],
+    ["01", "Rue de nuit sous la pluie, devant le casino", "Une rue de nuit sous la pluie devant le casino, ses néons et son tapis rouge, une bulle «\u00a0T'as un rendez-vous\u00a0?\u00a0» sur le trottoir"],
+    ["02", "La plage", "La plage en fin d'après-midi\u00a0: la mer, le sable, les parasols, les palmiers et le poste de maître-nageur"],
+    ["08", "Une place de jour", "Une place à midi\u00a0: fontaine, palmiers, pelouses et passants"],
+    ["03", "Mêlée contre une bande", "Combat au katana sur un terrain de basket, de nuit sous la pluie, contre les Sirops violets\u00a0: passage au niveau 2"],
+    ["11", "Au volant", "Au volant d'une berline volée, en fin d'après-midi, dans un carrefour où passent d'autres voitures, phares allumés"],
+    ["05", "Explosion", "Une voiture de police explose devant le commissariat, de nuit, dans une boule de feu"],
+    ["07", "SWAT, cinq étoiles", "Cinq étoiles de recherche\u00a0: un agent du SWAT au bouclier et le chien de l'escouade passent à l'attaque dans un carrefour de nuit"],
+    ["06", "Le port", "Le terminal à conteneurs du port, ses piles colorées et sa grue rouge"],
+    ["15", "La barricade du pont", "La barricade des Sirops au pied du pont à haubans du port\u00a0: braseros, voyous en violet, pylône et câbles"],
+    ["10", "Le viaduc de la voie rapide", "La voie rapide sur son viaduc au nord de la ville, en fin d'après-midi, ses piles plantées dans un parking"],
+    ["04", "La voie ferrée", "La voie ferrée de l'ouest au matin\u00a0: wagons, talus et passage à niveau"],
+    ["13", "Orage sur la PLAZA", "Un éclair d'orage sur la petite galerie PAWN, TATTOO et LAUNDROMAT \u00a0; un Caïman lâche «\u00a0On te tolère, Mad Dog, pas plus\u00a0»"],
+    ["14", "Fusillade", "Fusillade devant la barricade du pont en fin de journée\u00a0: pistolet-mitrailleur contre une dizaine de Sirops, balles traçantes des deux côtés"],
+    ["16", "Le bastion des Caïmans", "Le bastion des Caïmans la nuit\u00a0: le diner, l'enseigne EAT et sa troupe en vert"],
+    ["12", "L'INFERNO en coupe", "L'INFERNO ouvert en coupe\u00a0: piste de danse lumineuse, bar et danseurs"],
+    ["09", "Cercle rituel du culte", "De nuit, combat contre le culte du Dieu Cornu autour de son cercle rituel, le tag du dieu au mur"],
+    ["17", "Le Purgatoire", "Le Purgatoire\u00a0: la ville en enfer, sol fendu de lave, pentagrammes et voitures en flammes"],
+    ["18", "L'inventaire", "L'inventaire\u00a0: gilet pare-balles et santiags portés, katana et pistolet-mitrailleur, le sac plein"],
   ];
 
   const grid = document.getElementById("shots");
-  SHOTS.forEach(([id, caption], index) => {
+  SHOTS.forEach(([id, caption, alt], index) => {
     const button = document.createElement("button");
     button.className = "shot";
     button.type = "button";
     button.dataset.shot = index;
-    button.innerHTML = `<img src="assets/shots/${id}_s.webp" alt="${caption}" loading="lazy" width="640" height="360"><span>${caption}</span>`;
+    button.innerHTML = `<img src="assets/shots/${id}_s.webp" alt="${alt}" loading="lazy" width="640" height="360"><span>${caption}</span>`;
     grid.append(button);
   });
   // Sur un petit écran, six captures d'abord ; les autres derrière un lien discret.
@@ -132,9 +139,9 @@
 
   function show(index) {
     shown = (index + SHOTS.length) % SHOTS.length;
-    const [id, caption] = SHOTS[shown];
+    const [id, caption, alt] = SHOTS[shown];
     viewerImg.src = `assets/shots/${id}.webp`;
-    viewerImg.alt = caption;
+    viewerImg.alt = alt;
     viewerCap.textContent = `${shown + 1} / ${SHOTS.length} — ${caption}`;
   }
   function open(index, from) {

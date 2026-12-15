@@ -166,8 +166,8 @@ p { margin: 0 0 1em; }
   font: 700 1.62cqw/1.28 "Comic Neue", "Comic Sans MS", var(--sans); text-transform: uppercase; letter-spacing: .04em;
 }
 .title--sub { margin-top: clamp(48px, 7vw, 80px); }
-.cast { list-style: none; padding: 0; margin: 0 auto; display: grid; gap: 14px; grid-template-columns: repeat(3, 1fr); }
-@media (min-width: 880px) { .cast { grid-template-columns: repeat(6, 1fr); } }
+.cast { list-style: none; padding: 0; margin: 0 auto; display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 560px) { .cast { grid-template-columns: repeat(4, 1fr); } }
 .cast li { background: #cdcdcd; color: var(--ink); display: grid; grid-template-rows: auto auto 1fr; box-shadow: 6px 6px 0 rgba(0,0,0,.45); }
 .cast img { width: 100%; aspect-ratio: 340 / 560; object-fit: cover; object-position: 50% 30%; }
 .cast b { background: var(--ink); color: var(--bright); padding: 8px 10px 6px; font: 700 15px/1.1 "Comic Neue", "Comic Sans MS", var(--sans); text-transform: uppercase; }
@@ -387,3 +387,9 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
   .amp__scroll span { padding-left: 0; }
   .shot img { transition: none; }
 }
+
+/* Nouveautés de la version, sous le téléchargement */
+.win--news { margin-top: 28px; }
+.news { margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.45; }
+.news li { padding: 0 0 8px 18px; position: relative; }
+.news li::before { content: "■"; position: absolute; left: 2px; top: 2px; color: var(--blood); font-size: 10px; }
