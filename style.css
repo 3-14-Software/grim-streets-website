@@ -124,6 +124,19 @@ p { margin: 0 0 1em; }
 .ticker__run span { padding: 7px 0; white-space: pre; font: 700 12px/1 var(--mono); letter-spacing: .14em; color: var(--bright); }
 @keyframes ticker { to { transform: translateX(-50%); } }
 
+/* Bannière vers l'autre jeu */
+.promo {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 32px;
+  padding: 18px var(--gutter); color: var(--bright); text-decoration: none;
+  background: var(--ink) center / cover no-repeat; border-bottom: var(--px) solid var(--ink);
+}
+.promo--nq { background-image: linear-gradient(rgba(13,11,12,.78), rgba(13,11,12,.78)), url("no-quarter/promo.webp"); }
+.promo--gs { background-image: linear-gradient(rgba(13,11,12,.6), rgba(13,11,12,.6)), url("assets/img/hero.webp"); }
+.promo > img { width: 130px; }
+.promo__text { flex: 0 1 30em; line-height: 1.4; }
+.promo__text b { display: block; color: var(--gold-light); font: 700 15px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+.promo:hover .btn { background: #f02a30; }
+
 /* Sections */
 .block { padding: clamp(48px, 8vw, 96px) var(--gutter); max-width: 1240px; margin: 0 auto; }
 .block--dark { max-width: none; background: var(--night); border-block: 1px solid #2a2530; }

@@ -11,6 +11,9 @@ python3 -m http.server 8098   # puis http://localhost:8098
 
 - `index.html`, `style.css`, `main.js` : la page, sa feuille de style, la galerie et le baladeur.
 - `assets/` : captures d'écran, boîte, logo, titres dans la police du jeu, musique.
+- `no-quarter/` : la page de *Grim Streets: No Quarter*, qui reprend `style.css` et `assets/`. Ses boutons
+  visent une version précise ; sa *release* se crée avec `--latest=false`, sinon ceux de la page
+  principale (`releases/latest`) cassent.
 - `.github/workflows/pages.yml` : publication sur GitHub Pages à chaque push sur `main`.
 
 Les archives du jeu sont publiées en *releases* de ce dépôt. Tant qu'aucune n'existe, le
