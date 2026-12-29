@@ -40,6 +40,7 @@
     <a href="#base">La base</a>
     <a href="#bandes">Les bandes</a>
     <a href="#cartes">Les cartes</a>
+    <a href="#bo">La BO</a>
     <a href="../">Grim Streets</a>
   </nav>
   <a class="btn btn--small" href="#jouer">Télécharger</a>
@@ -173,6 +174,18 @@
   </div>
 </section>
 
+<section class="block" id="bo">
+  <h2 class="title"><img src="../assets/titles/bo.png" alt="La bande originale" width="121" height="7"></h2>
+  <div class="split">
+    <div class="prose">
+      <p class="lead">Huit morceaux d'une minute, comme dans les jeux de stratégie de 1997&nbsp;: un par âge, un par bande, un pour bâtir, un pour s'inquiéter.</p>
+      <p>En jeu, ils tournent tout seuls et suivent l'âge où vous en êtes. Ici, le baladeur est en bas à droite de l'écran, et il attend que vous appuyiez.</p>
+      <button class="btn" type="button" data-play>▶ Lancer la BO</button>
+    </div>
+    <ol class="tracks" id="tracks"></ol>
+  </div>
+</section>
+
 <section class="block block--dark" id="jouer">
   <h2 class="title"><img src="../assets/titles/jouer.png" alt="Télécharger le jeu" width="121" height="7"></h2>
   <div class="split split--dl">
@@ -230,5 +243,47 @@
   <p class="foot__legal">© 2026 3.14 Software — Grim Streets: No Quarter est une œuvre de fiction. Aucun quartier n'a été consulté.</p>
 </footer>
 
+<aside class="amp" id="amp" aria-label="Lecteur de la bande originale">
+  <div class="amp__bar">
+    <span class="amp__name">GRIMAMP 6.66</span>
+    <button class="amp__mini" type="button" id="amp-mini" aria-label="Réduire le lecteur" title="Réduire">_</button>
+  </div>
+  <div class="amp__face">
+    <div class="amp__screen">
+      <canvas class="amp__eq" id="amp-eq" width="56" height="16" aria-hidden="true"></canvas>
+      <div class="amp__lcd">
+        <div class="amp__scroll"><span id="amp-title">▶ LANCER LA BO</span></div>
+        <div class="amp__time" id="amp-time">00:00</div>
+      </div>
+    </div>
+    <input class="amp__seek" id="amp-seek" type="range" min="0" max="1000" value="0" aria-label="Position dans le morceau">
+    <div class="amp__keys">
+      <button type="button" id="amp-prev" aria-label="Morceau précédent" title="Précédent">⏮</button>
+      <button type="button" id="amp-play" class="amp__play" aria-label="Lecture">▶</button>
+      <button type="button" id="amp-next" aria-label="Morceau suivant" title="Suivant">⏭</button>
+      <button type="button" id="amp-list-toggle" aria-label="Liste des morceaux" aria-expanded="false" title="Liste">PL</button>
+      <input class="amp__vol" id="amp-vol" type="range" min="0" max="100" value="70" aria-label="Volume">
+    </div>
+    <ol class="amp__list" id="amp-list" hidden></ol>
+  </div>
+  <audio id="amp-audio" preload="none"></audio>
+</aside>
+
+<script>
+  window.AMP = {
+    tracks: [
+      ["sirops", "Les Sirops", "L'ouverture, côté sirop", "0:50"],
+      ["caimans", "Les Caïmans", "L'ouverture, côté bayou", "0:56"],
+      ["age_1", "Âge 1", "La rue : des battes et de la patience", "0:59"],
+      ["age_2", "Âge 2", "Le quartier : la guerre s'ouvre", "1:25"],
+      ["age_3", "Âge 3", "Le business : l'argent facile, la police", "0:55"],
+      ["age_4", "Âge 4", "L'empire : ce qui finit les parties", "0:55"],
+      ["calm", "Calme", "Le menu, et les minutes où l'on bâtit", "0:50"],
+      ["tension", "Tension", "Quand ça se rapproche", "0:59"],
+    ],
+    dir: "music/", ost: "NO QUARTER O.S.T.", key: "nq-track",
+  };
+</script>
+<script src="../amp.js"></script>
 </body>
 </html>
