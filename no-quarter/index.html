@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grim Streets: No Quarter — stratégie en temps réel</title>
-<meta name="description" content="No Quarter : la guerre des bandes de Grim Streets, vue d'en haut. Un jeu de stratégie en temps réel en pixel art, Sirops contre Caïmans. À télécharger pour Linux et Windows.">
+<meta name="description" content="No Quarter : un jeu de stratégie en temps réel où l'on bâtit des labos plutôt que des moulins. Sirops contre Caïmans, cinq cartes, quatre âges, zéro permis de construire. Pour Linux et Windows.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Grim Streets">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://grimstreets.com/no-quarter/">
 <meta property="og:title" content="Grim Streets: No Quarter — stratégie en temps réel">
-<meta property="og:description" content="Un quartier, deux bandes, pas de quartier. Un jeu de stratégie en temps réel en pixel art, à télécharger pour Linux et Windows.">
-<meta property="og:image" content="https://grimstreets.com/no-quarter/share.jpg">
+<meta property="og:description" content="Un quartier, deux bandes, zéro permis de construire. Un jeu de stratégie en temps réel en pixel art, pour Linux et Windows.">
+<meta property="og:image" content="https://grimstreets.com/no-quarter/share.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,6 +28,51 @@
   .shot img { height: auto; }
   .foot { padding-bottom: 36px; }
   .spec--keys { grid-template-columns: minmax(8em, auto) 1fr; }
+
+  .units { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 255px), 1fr)); margin-bottom: 64px; }
+  .unit { display: grid; grid-template-columns: 90px 1fr; gap: 14px; align-items: start; background: var(--asphalt); box-shadow: 0 0 0 1px #2e2933; padding: 14px; color: var(--concrete); font-size: 15px; line-height: 1.45; }
+  .unit img { width: 90px; height: 90px; object-fit: contain; image-rendering: pixelated; background: var(--night); }
+  .unit h3 { margin: 0; color: var(--bright); font: 800 15px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+  .unit p { margin: 6px 0 0; }
+  .unit .unit__price { font: 700 12px/1.3 var(--mono); color: var(--gold-light); }
+
+  .tree { overflow-x: auto; scrollbar-color: var(--concrete-dark) var(--ink); border: var(--px) solid var(--ink); box-shadow: 0 0 0 1px var(--crack); background: var(--night); }
+  .tree__board { position: relative; display: grid; grid-template-columns: 92px; grid-auto-columns: max-content; width: max-content; min-width: 100%; }
+  .tree__lines { position: absolute; inset: 0; pointer-events: none; }
+  .tree__lines path { fill: none; stroke: #6d6470; stroke-width: 2; }
+  .tree__lines path.is-path { stroke: var(--gold-light); stroke-width: 3; }
+  .tree__lines path.is-far:not(.is-path) { display: none; }
+  .tree__corner { grid-area: 1 / 1; }
+  .tree__corner, .tree__age { position: sticky; left: 0; z-index: 3; background: var(--ink); border-right: 1px solid var(--crack); }
+  .tree__head { grid-row: 1; padding: 9px 10px; background: var(--blood-dark); border-left: 1px solid var(--ink); color: var(--bright); font: 700 12px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .04em; text-align: center; }
+  .tree__age { grid-column: 1; display: grid; align-content: center; justify-items: center; gap: 4px; padding: 10px 4px; border-top: 1px solid #3a343f; text-align: center; font: 700 11px/1.2 var(--mono); text-transform: uppercase; color: var(--concrete); }
+  .tree__age b { font-size: 26px; line-height: 1; color: var(--gold-light); }
+  .tree__age small { max-width: 80px; font-size: 11px; color: var(--concrete-dark); }
+  .tree__cell { display: flex; justify-content: center; gap: 6px; min-height: 126px; padding: 14px 8px; border-top: 1px solid #3a343f; border-left: 1px solid #2a2530; }
+  .node { position: relative; z-index: 1; width: 84px; padding: 0; border: 0; background: none; color: var(--concrete); font: 700 11px/1.2 var(--mono); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: opacity .15s; }
+  .node img { width: 64px; height: 64px; padding: 2px; image-rendering: pixelated; background: #2b262f; box-shadow: 0 0 0 2px var(--crack); }
+  .node span { background: var(--night); }
+  .node--unit img { box-shadow: 0 0 0 2px #9a5bd0; }
+  .node--call img { box-shadow: 0 0 0 2px var(--gold); }
+  .node--build img { box-shadow: 0 0 0 2px var(--concrete); }
+  .is-lit .node { opacity: .42; }
+  .is-lit .node.is-on, .is-lit .node.is-path, .is-lit .node.is-next { opacity: 1; color: var(--bright); }
+  .node.is-on img { box-shadow: 0 0 0 4px var(--blood); }
+  .node.is-path img { box-shadow: 0 0 0 3px var(--gold-light); }
+  .node:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; }
+  .tree__legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 14px 0; padding: 0; list-style: none; font: 12px/1.3 var(--mono); color: var(--concrete); }
+  .tree__legend li::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 8px; vertical-align: -1px; background: var(--tint); }
+  .tree__read { display: grid; grid-template-columns: 120px 1fr; gap: 20px; align-items: start; min-height: 236px; padding: 18px; background: var(--concrete); color: var(--ink); box-shadow: inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 var(--concrete-dark), inset var(--px) var(--px) 0 var(--bright), 0 0 0 var(--px) var(--ink); }
+  .tree__read img { width: 120px; height: 120px; image-rendering: pixelated; background: #2b262f; }
+  .tree__read h3 { margin: 0; font: 800 20px/1.2 var(--mono); text-transform: uppercase; }
+  .tree__read p { margin: 6px 0 0; }
+  .tree__read .tree__meta { font: 700 12px/1.4 var(--mono); color: var(--blood-dark); }
+  .tree__read .tree__joke { font-style: italic; }
+  .tree__read .tree__fact { font: 13px/1.4 var(--mono); }
+  @media (max-width: 560px) {
+    .tree__read { grid-template-columns: 1fr; min-height: 420px; }
+    .tree__board { grid-template-columns: 74px; }
+  }
 </style>
 </head>
 <body>
@@ -39,6 +84,7 @@
     <a href="#captures">Captures</a>
     <a href="#base">La base</a>
     <a href="#bandes">Les bandes</a>
+    <a href="#unites">Unités et technologies</a>
     <a href="#cartes">Les cartes</a>
     <a href="#bo">La BO</a>
     <a href="../">Grim Streets</a>
@@ -54,14 +100,14 @@
   <div class="hero__body">
     <h1 style="margin:0"><img class="hero__logo" src="logo.png" alt="Grim Streets: No Quarter" width="1362" height="976"></h1>
     <p class="hero__tag">Un quartier. Deux bandes. Pas de quartier.</p>
-    <p class="hero__sub">La guerre des bandes de Grim Streets, vue d'en haut&nbsp;: un jeu de stratégie en temps réel où l'on bâtit des labos plutôt que des moulins.</p>
+    <p class="hero__sub">La guerre des bandes de Grim Streets, vue d'en haut&nbsp;: un jeu de stratégie en temps réel où l'on bâtit des labos plutôt que des moulins, et où personne ne crie «&nbsp;wololo&nbsp;». Quoique.</p>
     <div class="hero__cta">
       <a class="btn" href="#jouer">Télécharger le jeu</a>
       <a class="btn btn--ghost" href="#captures">Voir les captures</a>
     </div>
     <ul class="stickers" aria-label="Arguments de vente">
       <li>Stratégie</li>
-      <li>Seul contre l'IA</li>
+      <li>Zéro permis de construire</li>
       <li>Linux · Windows</li>
     </ul>
   </div>
@@ -69,8 +115,8 @@
 
 <div class="ticker" aria-hidden="true">
   <div class="ticker__run">
-    <span>★ DEUX BANDES ★ TROIS CARTES ★ TREIZE CHOSES À BÂTIR ★ 37 RECHERCHES ★ DES BATTES, DES CHIENS, DES ZODIACS ★ UN HÉLICO QUI NE DEMANDE PAS LE CHEMIN ★ LA POLICE, SUR SIMPLE APPEL ★ UN CHEF À NE PAS PERDRE ★ </span>
-    <span>★ DEUX BANDES ★ TROIS CARTES ★ TREIZE CHOSES À BÂTIR ★ 37 RECHERCHES ★ DES BATTES, DES CHIENS, DES ZODIACS ★ UN HÉLICO QUI NE DEMANDE PAS LE CHEMIN ★ LA POLICE, SUR SIMPLE APPEL ★ UN CHEF À NE PAS PERDRE ★ </span>
+    <span>★ DEUX BANDES ★ CINQ CARTES ★ QUATRE ÂGES ★ QUATORZE CHOSES À BÂTIR SANS PERMIS ★ 38 RECHERCHES, AUCUNE PUBLIÉE ★ DES CAÏMANS EN LAISSE ★ UN HÉLICO QUI NE DEMANDE PAS LE CHEMIN ★ LA POLICE, SUR SIMPLE APPEL ★ DES DÉMONS, SUR RENDEZ-VOUS ★ UN CHEF À NE PAS PERDRE </span>
+    <span>★ DEUX BANDES ★ CINQ CARTES ★ QUATRE ÂGES ★ QUATORZE CHOSES À BÂTIR SANS PERMIS ★ 38 RECHERCHES, AUCUNE PUBLIÉE ★ DES CAÏMANS EN LAISSE ★ UN HÉLICO QUI NE DEMANDE PAS LE CHEMIN ★ LA POLICE, SUR SIMPLE APPEL ★ DES DÉMONS, SUR RENDEZ-VOUS ★ UN CHEF À NE PAS PERDRE </span>
   </div>
 </div>
 
@@ -84,30 +130,36 @@
   <h2 class="title"><img src="titles/quartier.png" alt="Prendre le quartier" width="128" height="7"></h2>
   <div class="split">
     <div class="prose">
-      <p class="lead">Une friche, une poignée d'îlots, et deux bandes qui veulent tout. Vous en prenez une. L'autre a déjà commencé à bâtir.</p>
-      <p>Un îlot se prend en y restant huit secondes sans personne pour vous contredire, une fois ses bâtiments rasés. Il rapporte, il se bâtit, il se défend. Le reste de l'argent vient des labos et des points de deal&nbsp;: vendre la marchandise, ou la garder pour recruter, c'est tout le métier.</p>
-      <p>Votre chef est sur le terrain, avec les autres. Tant qu'il tient debout, rien n'est perdu. S'il tombe, c'est fini.</p>
+      <p class="lead">Une friche, un chef, trois gamins et un cabanon. En face, la même chose, mais dans une couleur que vous détestez déjà.</p>
+      <p>On commence comme tout le monde&nbsp;: en démontant des épaves pour bâtir une salle de muscu. Puis viennent le labo, le point de deal et les premières recrues, et avec elles les premiers problèmes de voisinage. Quatre âges plus tard, vous avez un hélicoptère, des chiens et un avis sur la politique de la ville.</p>
+      <p>Votre chef se bat avec les autres. Tant qu'il tient debout, rien n'est perdu. S'il tombe, tout l'est, et le journal du lendemain se fera un plaisir de le raconter, photo à l'appui.</p>
     </div>
-    <a class="frame" href="shots/07.webp"><img src="shots/07.webp" alt="Des Sirops encerclent Gros Bayou au pied du QG des Caïmans" loading="lazy" width="1920" height="1080"></a>
+    <a class="frame" href="shots/07.webp"><img src="shots/07.webp" alt="Des Sirops encerclent Gros Bayou devant sa propre salle de muscu" loading="lazy" width="1920" height="1080"></a>
   </div>
 </section>
 
 <section class="block block--dark" id="captures">
   <h2 class="title"><img src="../assets/titles/captures.png" alt="Captures d'écran" width="110" height="7"></h2>
-  <p class="hint">Cliquez pour agrandir.</p>
+  <p class="hint">Cliquez pour agrandir. Aucun figurant n'a été blessé, ils étaient déjà comme ça.</p>
   <div class="shots">
-    <a class="shot" href="shots/01.webp"><img src="shots/01_s.webp" alt="La base des Sirops : le QG et sa piscine, des labos, des points de deal, une maison" loading="lazy" width="640" height="360"><span>La base des Sirops</span></a>
-    <a class="shot" href="shots/02.webp"><img src="shots/02_s.webp" alt="Un hélicoptère des Caïmans mitraille un labo des Sirops, au milieu des explosions" loading="lazy" width="640" height="360"><span>Un raid sur la base</span></a>
-    <a class="shot" href="shots/03.webp"><img src="shots/03_s.webp" alt="La page BÂTIR ouverte en bas de l'écran, avec les treize constructions et leur prix" loading="lazy" width="640" height="360"><span>Treize choses à bâtir</span></a>
-    <a class="shot" href="shots/04.webp"><img src="shots/04_s.webp" alt="Battes contre barres au milieu d'un pont en bois, au-dessus de la rivière" loading="lazy" width="640" height="360"><span>Le pont</span></a>
-    <a class="shot" href="shots/05.webp"><img src="shots/05_s.webp" alt="Douze Sirops choisis ensemble, cerclés de blanc, longent la rivière" loading="lazy" width="640" height="360"><span>La troupe est au complet</span></a>
-    <a class="shot" href="shots/06.webp"><img src="shots/06_s.webp" alt="Le poste de police choisi : repérage, raid et patrouille se commandent dans la barre du bas" loading="lazy" width="640" height="360"><span>Un coup de fil au poste</span></a>
-    <a class="shot" href="shots/07.webp"><img src="shots/07_s.webp" alt="Des Sirops encerclent Gros Bayou au pied du QG des Caïmans" loading="lazy" width="640" height="360"><span>Leur chef est cerné</span></a>
-    <a class="shot" href="shots/08.webp"><img src="shots/08_s.webp" alt="Une maison, une salle de muscu, une église et une rue chaude en chantier autour du QG des Sirops" loading="lazy" width="640" height="360"><span>On agrandit</span></a>
-    <a class="shot" href="shots/09.webp"><img src="shots/09_s.webp" alt="La base des Caïmans, tout en vert, un alligator sur le toit du QG" loading="lazy" width="640" height="360"><span>Chez les Caïmans</span></a>
-    <a class="shot" href="shots/10.webp"><img src="shots/10_s.webp" alt="Une troupe de Sirops passe le pont vers l'armurerie des Caïmans" loading="lazy" width="640" height="360"><span>Devant l'armurerie</span></a>
-    <a class="shot" href="shots/11.webp"><img src="shots/11_s.webp" alt="Des Caïmans attaquent le QG des Sirops, à côté du poste de police" loading="lazy" width="640" height="360"><span>Le QG des Sirops attaqué</span></a>
-    <a class="shot" href="shots/12.webp"><img src="shots/12_s.webp" alt="L'écran de départ : choix de la bande, de la carte et du niveau" loading="lazy" width="640" height="360"><span>Choisir sa bande</span></a>
+    <a class="shot" href="shots/01.webp"><img src="shots/01_s.webp" alt="La base des Sirops : le QG et sa piscine, un immeuble, des labos, une armurerie" loading="lazy" width="640" height="360"><span>Vue dégagée, voisinage calme</span></a>
+    <a class="shot" href="shots/02.webp"><img src="shots/02_s.webp" alt="Un hélicoptère des Caïmans mitraille un labo des Sirops, au milieu des explosions" loading="lazy" width="640" height="360"><span>Le labo aère enfin</span></a>
+    <a class="shot" href="shots/03.webp"><img src="shots/03_s.webp" alt="La page BÂTIR ouverte en bas de l'écran, au-dessus d'une base de Sirops" loading="lazy" width="640" height="360"><span>Le permis&nbsp;? Quel permis&nbsp;?</span></a>
+    <a class="shot" href="shots/04.webp"><img src="shots/04_s.webp" alt="Sirops et Caïmans se battent à l'entrée d'un grand pont, au-dessus de la rivière" loading="lazy" width="640" height="360"><span>Priorité à droite</span></a>
+    <a class="shot" href="shots/05.webp"><img src="shots/05_s.webp" alt="Douze Sirops choisis ensemble, cerclés de blanc, avancent dans une rue" loading="lazy" width="640" height="360"><span>La réunion a débordé</span></a>
+    <a class="shot" href="shots/06.webp"><img src="shots/06_s.webp" alt="Le poste de police choisi : patrouille, repérage et raid se commandent dans la barre du bas" loading="lazy" width="640" height="360"><span>Le poste, côté propriétaire</span></a>
+    <a class="shot" href="shots/07.webp"><img src="shots/07_s.webp" alt="Des Sirops encerclent Gros Bayou devant sa propre salle de muscu" loading="lazy" width="640" height="360"><span>Gros Bayou reçoit</span></a>
+    <a class="shot" href="shots/08.webp"><img src="shots/08_s.webp" alt="Une rue chaude en chantier derrière le QG des Sirops et sa piscine" loading="lazy" width="640" height="360"><span>Livraison au printemps</span></a>
+    <a class="shot" href="shots/09.webp"><img src="shots/09_s.webp" alt="La base des Caïmans, tout en vert, un alligator sur le toit du QG" loading="lazy" width="640" height="360"><span>Chez les Caïmans, on mange dehors</span></a>
+    <a class="shot" href="shots/10.webp"><img src="shots/10_s.webp" alt="Le vivier des Caïmans, entre la tente de secours et le QG" loading="lazy" width="640" height="360"><span>Le vivier. Ne pas tendre la main.</span></a>
+    <a class="shot" href="shots/11.webp"><img src="shots/11_s.webp" alt="Au bayou, un ponton des Sirops, une rue chaude au néon rouge, une église, et des bateaux à quai" loading="lazy" width="640" height="360"><span>Le bayou, côté station balnéaire</span></a>
+    <a class="shot" href="shots/12.webp"><img src="shots/12_s.webp" alt="La même base du bayou, la nuit, dans une lumière verte" loading="lazy" width="640" height="360"><span>Le bayou, la nuit, les moustiques</span></a>
+    <a class="shot" href="shots/13.webp"><img src="shots/13_s.webp" alt="Bataille de bateaux au bayou : les Caïmans encerclent les zodiacs des Sirops" loading="lazy" width="640" height="360"><span>Régate amicale</span></a>
+    <a class="shot" href="shots/14.webp"><img src="shots/14_s.webp" alt="Un zodiac chargé de six Sirops contourne les bateaux des Caïmans" loading="lazy" width="640" height="360"><span>Six à bord, zéro gilet</span></a>
+    <a class="shot" href="shots/15.webp"><img src="shots/15_s.webp" alt="Un cercle rouge tracé au sol, trois cultistes autour, des démons sautent sur les Caïmans" loading="lazy" width="640" height="360"><span>Le culte recrute. Le culte livre.</span></a>
+    <a class="shot" href="shots/16.webp"><img src="shots/16_s.webp" alt="Une voiture de police arrive dans un cercle bleu, les agents tirent sur les bandes" loading="lazy" width="640" height="360"><span>La police est impartiale</span></a>
+    <a class="shot" href="shots/17.webp"><img src="shots/17_s.webp" alt="L'écran « Nouvelle partie » : la bande, la carte, l'âge de départ et le niveau" loading="lazy" width="640" height="360"><span>Choisir son camp, puis l'assumer</span></a>
+    <a class="shot" href="shots/18.webp"><img src="shots/18_s.webp" alt="Le menu d'accueil du jeu" loading="lazy" width="640" height="360"><span>Vous êtes ici</span></a>
   </div>
 </section>
 
@@ -116,27 +168,27 @@
   <div class="cards">
     <article class="win">
       <h3 class="win__bar">BATIR.EXE</h3>
-      <div class="win__body"><p>Labo, point de deal, maison, armurerie, salle de muscu, chenil, garage, église, ponton, tourelle&nbsp;: treize choses à poser où bon vous semble, tant que l'îlot est à vous. Les murs arrêtent les gens, alors réfléchissez avant de boucher la rue.</p></div>
+      <div class="win__body"><p>Quatorze choses à poser où bon vous semble. Il n'y a ni cadastre, ni voisins à prévenir, et l'enquête publique a été rasée. Une seule règle&nbsp;: laisser passer les gens. Même les vôtres.</p></div>
     </article>
     <article class="win">
-      <h3 class="win__bar">TROUPES.EXE</h3>
-      <div class="win__body"><p>Des battes pour le nombre, des tireurs pour la distance, des brutes pour les portes, des chiens pour les fuyards, un guetteur pour voir venir, une medic pour ramasser. Chaque sorte a son bâtiment&nbsp;: perdez-le, et vous perdez la relève.</p></div>
+      <h3 class="win__bar">GAMINS.EXE</h3>
+      <div class="win__body"><p>Ils démontent les épaves, bâtissent, réparent, et se battent comme on se bat à neuf ans. Sans eux, rien ne sort de terre. Ne les remerciez pas, ils demanderaient à être payés.</p></div>
+    </article>
+    <article class="win">
+      <h3 class="win__bar">AGES.EXE</h3>
+      <div class="win__body"><p>La rue, le quartier, le business, l'empire. On commence dans un cabanon, on finit avec une piscine sur le toit. Entre les deux, quelqu'un a payé, et ce n'était pas vous.</p></div>
     </article>
     <article class="win">
       <h3 class="win__bar">APPELS.EXE</h3>
-      <div class="win__body"><p>Le respect se gagne à la dure et se dépense au téléphone&nbsp;: un hélico de repérage, une meute, une patrouille de police mal renseignée, un raid aérien sur la base d'en face. Le culte prend aussi les commandes. On ne garantit pas la livraison.</p></div>
-    </article>
-    <article class="win">
-      <h3 class="win__bar">RECHERCHES.EXE</h3>
-      <div class="win__body"><p>Trente-sept améliorations, du gilet pare-balles aux pots-de-vin en passant par le collier à pointes. Aucune n'en ferme une autre&nbsp;: il n'y a que l'argent et le temps qui manquent.</p></div>
-    </article>
-    <article class="win">
-      <h3 class="win__bar">BROUILLARD.EXE</h3>
-      <div class="win__body"><p>Vous ne voyez que ce que voient les vôtres. Au-delà, c'est le noir, et dans le noir, quelqu'un pose un deuxième labo. Un guetteur bien placé vaut trois brutes en retard.</p></div>
+      <div class="win__body"><p>Le respect se gagne à la dure et se dépense au téléphone&nbsp;: un hélico, une meute, une patrouille, un raid, trois cultistes et leurs bougies. Le service après-vente ne répond pas.</p></div>
     </article>
     <article class="win">
       <h3 class="win__bar">ZODIAC.EXE</h3>
-      <div class="win__body"><p>Les ponts sont gardés&nbsp;? Six personnes tiennent dans un zodiac, et il accoste sur n'importe quelle rive. S'il coule, tout le monde coule avec. Personne n'a pensé aux gilets.</p></div>
+      <div class="win__body"><p>Deux cartes sur cinq se jouent surtout sur l'eau. Six personnes par zodiac, aucune ne sait nager. En face, il y a des vedettes armées. Bonne traversée.</p></div>
+    </article>
+    <article class="win">
+      <h3 class="win__bar">SAUVEGARDE.EXE</h3>
+      <div class="win__body"><p>Nouveau&nbsp;: on peut s'arrêter pour dîner. Autant de parties que vous voulez, au nom que vous voulez. «&nbsp;Dernière avant d'aller dormir 14&nbsp;» est accepté.</p></div>
     </article>
   </div>
 </section>
@@ -148,28 +200,100 @@
       <img class="gang__emblem" src="../assets/gangs/sirops.png" alt="" width="19" height="35">
       <h3>Les Sirops</h3>
       <p class="gang__turf">Battes et pistolets</p>
-      <p>Tout en violet, jusqu'au toit. Leurs tireurs encaissent mieux que ceux d'en face, et la piscine du QG est chauffée.</p>
+      <p>Tout en violet, jusqu'au toit. Leurs tireurs encaissent mieux que ceux d'en face, ce qui se dit aussi de leur foie. La piscine du QG est chauffée, le canard est compris.</p>
       <p class="gang__boss"><img src="../assets/gangs/sirops_boss.png" alt="" width="28" height="28"> Le Baron</p>
     </article>
     <article class="gang gang--caimans">
       <img class="gang__emblem" src="../assets/gangs/caimans.png" alt="" width="32" height="29">
       <h3>Les Caïmans</h3>
       <p class="gang__turf">Barres et mitraillettes</p>
-      <p>Tout en vert, avec un alligator sur le toit. Leurs brutes courent plus vite que les autres, ce qui n'arrange personne.</p>
+      <p>Tout en vert, avec un alligator en enseigne. Ils n'ont pas de chiens, ils ont des caïmans, avec un collier, pour la forme. Leurs brutes courent plus vite que les autres, ce qui n'arrange personne.</p>
       <p class="gang__boss"><img src="../assets/gangs/caimans_boss.png" alt="" width="28" height="28"> Gros Bayou</p>
     </article>
   </div>
 </section>
 
-<section class="block" id="cartes">
-  <h2 class="title"><img src="titles/cartes.png" alt="Trois cartes" width="82" height="7"></h2>
+<section class="block" id="unites">
+  <h2 class="title"><img src="titles/unites.png" alt="Unités et technologies" width="149" height="7"></h2>
+  <p class="lead">Onze métiers, tous sans contrat, et un chef qui n'a jamais lu le vôtre.</p>
+  <div class="units">
+    <article class="unit">
+      <img src="icons/k_9.png" alt="" loading="lazy" width="60" height="60">
+      <div><h3>Gamin</h3><p class="unit__price">40 $</p><p>Démonte, bâtit, répare. Se bat avec un cran d'arrêt et beaucoup d'optimisme.</p></div>
+    </article>
+    <article class="unit">
+      <img src="icons/k_0.png" alt="" loading="lazy" width="60" height="60">
+      <div><h3>Batte</h3><p class="unit__price">50 $</p><p>Efficace contre les tireurs. N'a jamais su les règles du base-ball.</p></div>
+    </article>
+    <article class="unit">
+      <img src="icons/k_1.png" alt="" loading="lazy" width="60" height="60">
+      <div><h3>Tireur</h3><p class="unit__price">90 $</p><p>Efficace contre les brutes. Contre une tourelle, il devient philosophe.</p></div>
+    </article>
+    <article class="unit">
+      <img src="icons/k_2.png" alt="" loading="lazy" width="60" height="60">
+      <div><h3>Brute</h3><p class="unit__price">70 $ + 15 doses</p><p>Efficace contre les battes, les tourelles et les encadrements de porte.</p></div>
+    </article>
+    <article class="unit">
+      <img src="icons/k_3.png" alt="" loading="lazy" width="60" height="60">
+      <div><h3>Chien</h3><p class="unit__price">60 $</p><p>Chasse les tireurs et les guetteurs. Chez les Caïmans, il a des écailles et ne rapporte pas la balle.</p></div>
+    </article>
+    <article class="unit">
+      <img src="icons/k_4.png" alt="" loading="lazy" width="60" height="60">
+      <div><h3>Guetteur</h3><p class="unit__price">40 $</p><p>Une moto, de bons yeux, aucune arme. Le journaliste du groupe.</p></div>
+    </article>
+    <article class="unit">
+      <img src="icons/k_5.png" alt="" loading="lazy" width="60" height="60">
+      <div><h3>Medic</h3><p class="unit__price">80 $</p><p>Court d'elle-même au blessé le plus proche. La seule ici à avoir fini ses études, ou presque.</p></div>
+    </article>
+    <article class="unit">
+      <img src="icons/k_6.png" alt="" loading="lazy" width="60" height="60">
+      <div><h3>Escort</h3><p class="unit__price">100 $ + 20 doses</p><p>Fait changer l'ennemi de camp en cinq secondes. Voilà votre «&nbsp;wololo&nbsp;».</p></div>
+    </article>
+    <article class="unit">
+      <img src="icons/k_7.png" alt="" loading="lazy" width="60" height="60">
+      <div><h3>Zodiac</h3><p class="unit__price">100 $</p><p>Six places. S'il coule, elles sont prises.</p></div>
+    </article>
+    <article class="unit">
+      <img src="icons/k_8.png" alt="" loading="lazy" width="60" height="60">
+      <div><h3>Vedette</h3><p class="unit__price">180 $</p><p>Coule les zodiacs, arrose les rives. Ne prend pas de passagers, ni de prisonniers.</p></div>
+    </article>
+    <article class="unit">
+      <img src="icons/k_10.png" alt="" loading="lazy" width="60" height="60">
+      <div><h3>Lance-roquettes</h3><p class="unit__price">260 $</p><p>Rase tout ce qui est bâti au bord de l'eau. Les agents immobiliers la détestent.</p></div>
+    </article>
+    <article class="unit">
+      <img src="../assets/gangs/sirops_boss.png" alt="" loading="lazy" width="28" height="28">
+      <div><h3>Le chef</h3><p class="unit__price">Hors de prix</p><p>Il frappe fort, il encaisse, il est unique. Le perdre, c'est perdre. Évitez donc de l'envoyer chercher le pain.</p></div>
+    </article>
+  </div>
+
+  <h2 class="title"><img src="titles/arbre.png" alt="L'arbre généalogique du crime" width="196" height="7"></h2>
+  <p>Trente-huit recherches, quatorze bâtiments, cinq coups de fil. Passez sur une case, ou touchez-la&nbsp;: l'arbre s'allume et montre par où il faut passer. Pour changer d'âge, il faut deux bâtiments différents de l'âge en cours, et de quoi payer.</p>
+  <ul class="tree__legend">
+    <li style="--tint: var(--concrete)">Bâtiment</li>
+    <li style="--tint: #9a5bd0">Unité</li>
+    <li style="--tint: var(--gold)">Appel</li>
+    <li style="--tint: var(--crack)">Recherche</li>
+  </ul>
+  <div class="tree" role="region" aria-label="Arbre des technologies" tabindex="0"><div class="tree__board" id="tree"></div></div>
+  <div class="tree__read" id="tree-read" aria-live="polite">
+    <img src="icons/b_qg.png" alt="" width="120" height="120">
+    <div><h3>Choisissez une case</h3><p>N'importe laquelle. Elles sont toutes illégales.</p></div>
+  </div>
+  <noscript><p class="hint">L'arbre a besoin de JavaScript. Il est aussi dans le jeu&nbsp;: menu, RECHERCHES.</p></noscript>
+</section>
+
+<section class="block block--dark" id="cartes">
+  <h2 class="title"><img src="titles/cartes.png" alt="Cinq cartes" width="75" height="7"></h2>
   <div class="split">
-    <a class="frame" href="shots/12.webp"><img src="shots/12.webp" alt="L'écran de départ&nbsp;: choix de la bande, de la carte et du niveau" loading="lazy" width="1920" height="1080"></a>
+    <a class="frame" href="shots/11.webp"><img src="shots/11.webp" alt="Au bayou, un ponton des Sirops, une rue chaude au néon rouge, une église, et des bateaux à quai" loading="lazy" width="1920" height="1080"></a>
     <ul class="back__list">
-      <li><b>La Rivière</b>&nbsp;: l'eau sépare les deux camps. Deux ponts, deux passerelles, et un îlot au milieu que tout le monde veut.</li>
-      <li><b>Le Biais</b>&nbsp;: un boulevard en diagonale, une rivière qui serpente, un seul grand pont.</li>
-      <li><b>Les Étangs</b>&nbsp;: de l'eau sur les flancs, une place au centre. On se croise tôt, on se croise souvent.</li>
-      <li><b>Trois niveaux</b>&nbsp;: Tranquille, Normal, Dur. Le premier vous laisse trois minutes de paix pour vous installer.</li>
+      <li><b>La Rivière</b>&nbsp;: de l'eau au milieu, deux ponts dessus. Tout le monde a eu la même idée que vous.</li>
+      <li><b>Le Biais</b>&nbsp;: deux golfes, un isthme, aucun pont. On se croise forcément, on ne s'excuse jamais.</li>
+      <li><b>L'Étang</b>&nbsp;: un grand lac, dont on fait le tour. Promenade familiale, à quelques détails près.</li>
+      <li><b>Le Bayou</b>&nbsp;: de la vase, des îles, une chapelle, et une lumière qui ne présage rien. Pontons conseillés, bottes obligatoires.</li>
+      <li><b>Le Fleuve</b>&nbsp;: deux rives, zéro pont. L'ingénieur a renoncé, puis disparu.</li>
+      <li><b>Quatre niveaux</b>&nbsp;: Seul, pour visiter&nbsp;; Tranquille, pour trois minutes de paix&nbsp;; Normal&nbsp;; et Difficile, pour comprendre ce que l'on vous reproche.</li>
     </ul>
   </div>
 </section>
@@ -190,16 +314,16 @@
   <h2 class="title"><img src="../assets/titles/jouer.png" alt="Télécharger le jeu" width="121" height="7"></h2>
   <div class="split split--dl">
     <div class="dl">
-      <p class="lead">Un jeu à part entière&nbsp;: pas besoin d'avoir Grim Streets. Gratuit pendant le développement, une archive, un exécutable.</p>
+      <p class="lead">Un jeu à part entière&nbsp;: pas besoin d'avoir Grim Streets, ni un casier. Gratuit pendant le développement. Une archive, un exécutable, aucune formalité.</p>
       <div class="dl__buttons">
-        <a class="btn btn--dl" href="https://github.com/3-14-Software/grim-streets-website/releases/download/no-quarter-v0.1.0/grim-streets-no-quarter-linux.zip">
-          <span class="btn__os">Linux</span><span class="btn__meta">x86_64 · .zip · 94 Mo</span>
+        <a class="btn btn--dl" href="https://github.com/3-14-Software/grim-streets-website/releases/download/no-quarter-v0.2.0/grim-streets-no-quarter-linux.zip">
+          <span class="btn__os">Linux</span><span class="btn__meta">x86_64 · .zip · 163 Mo</span>
         </a>
-        <a class="btn btn--dl" href="https://github.com/3-14-Software/grim-streets-website/releases/download/no-quarter-v0.1.0/grim-streets-no-quarter-windows.zip">
-          <span class="btn__os">Windows</span><span class="btn__meta">64 bits · .zip · 103 Mo</span>
+        <a class="btn btn--dl" href="https://github.com/3-14-Software/grim-streets-website/releases/download/no-quarter-v0.2.0/grim-streets-no-quarter-windows.zip">
+          <span class="btn__os">Windows</span><span class="btn__meta">64 bits · .zip · 173 Mo</span>
         </a>
       </div>
-      <p class="dl__note">Version 0.1.0, en développement&nbsp;: l'équilibre des bandes aussi. La version Windows n'a pas encore été essayée sur une vraie machine Windows.</p>
+      <p class="dl__note">Version 0.2.0, en développement&nbsp;: l'équilibre des bandes aussi, et celui de Gros Bayou. La version Windows n'a pas encore été essayée sur une vraie machine Windows.</p>
       <aside class="win win--news">
         <h3 class="win__bar"><img src="titles/commandes.png" alt="Les commandes" width="91" height="7"></h3>
         <div class="win__body">
@@ -207,10 +331,12 @@
             <dt>Clic, rectangle</dt><dd>Choisir ses troupes</dd>
             <dt>Clic droit</dt><dd>Y aller, attaquer</dd>
             <dt>Ctrl + clic droit</dt><dd>Avancer en se battant</dd>
-            <dt>W, puis M</dt><dd>Son QG, puis la page BÂTIR</dd>
-            <dt>Z Q S D, bords</dt><dd>Déplacer la vue</dd>
+            <dt>W</dt><dd>Son QG</dd>
+            <dt>B</dt><dd>Bâtir</dd>
+            <dt>A</dt><dd>Trouver qui ne fait rien</dd>
+            <dt>Z Q S D, bords</dt><dd>Déplacer la vue, à la vitesse qu'on veut</dd>
             <dt>Molette</dt><dd>Zoom</dd>
-            <dt>Tab</dt><dd>Aller à la dernière alerte</dd>
+            <dt>Tab</dt><dd>Aller à la dernière mauvaise nouvelle</dd>
             <dt>Espace, Échap</dt><dd>Revenir au chef, pause</dd>
           </dl>
         </div>
@@ -223,7 +349,7 @@
           <dt>Système</dt><dd>Linux x86_64 ou Windows 10 (64 bits)</dd>
           <dt>Carte graphique</dt><dd>Compatible Vulkan</dd>
           <dt>Mémoire vive</dt><dd>8 Go</dd>
-          <dt>Disque</dt><dd>200 Mo</dd>
+          <dt>Disque</dt><dd>250 Mo</dd>
           <dt>Contrôles</dt><dd>Clavier et souris. Cette fois, le clavier sert.</dd>
           <dt>À plusieurs</dt><dd>Non. L'IA suffit à vos peines.</dd>
         </dl>
@@ -240,7 +366,7 @@
     <a href="../">Grim Streets, le hack'n'slash</a>
     <span>Voix des unités&nbsp;: Kenney (kenney.nl), CC0</span>
   </div>
-  <p class="foot__legal">© 2026 3.14 Software — Grim Streets: No Quarter est une œuvre de fiction. Aucun quartier n'a été consulté.</p>
+  <p class="foot__legal">© 2026 3.14 Software — Grim Streets: No Quarter est une œuvre de fiction. Aucun quartier n'a été consulté, aucun caïman non plus.</p>
 </footer>
 
 <aside class="amp" id="amp" aria-label="Lecteur de la bande originale">
@@ -296,5 +422,7 @@
   <button class="viewer__nav viewer__nav--next" type="button" aria-label="Capture suivante">›</button>
 </div>
 <script src="viewer.js"></script>
+<script src="catalogue.js"></script>
+<script src="tree.js"></script>
 </body>
 </html>
