@@ -11,6 +11,24 @@
     const alt = link.querySelector("img")?.alt ?? "";
     if (!shots.some((shot) => shot.href === href)) shots.push({ href, alt, caption: link.querySelector("span")?.textContent ?? alt });
   }
+
+  // Sur téléphone, six captures puis un bouton, comme sur la page principale (`style.css`) ; sans script, elles y sont toutes.
+  const FOLD = 6;
+  const grid = document.querySelector(".shots");
+  if (grid.children.length > FOLD) {
+    grid.classList.add("shots--folded");
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "shots__more";
+    more.textContent = `Voir les ${grid.children.length - FOLD} autres captures`;
+    more.addEventListener("click", () => {
+      grid.classList.remove("shots--folded");
+      more.remove();
+      grid.children[FOLD].focus({ preventScroll: true });
+    });
+    grid.after(more);
+  }
+
   let shown = 0;
   let opener = null;
 
