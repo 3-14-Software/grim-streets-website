@@ -154,30 +154,49 @@ p { margin: 0 0 1em; }
   .split { grid-template-columns: 1fr 1fr; }
   .split--box { grid-template-columns: 5fr 6fr; }
   .split--dl { grid-template-columns: 6fr 5fr; align-items: start; }
-  .split--comic { grid-template-columns: 4fr 7fr; }
 }
 
-/* L'histoire en cases */
-.comic__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 18px; }
-.comic__tabs button {
-  font: 700 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em;
-  padding: 10px 12px; cursor: pointer; color: var(--concrete);
-  background: var(--ink); border: 0; box-shadow: inset 0 0 0 2px #3a343f;
+/* L'histoire en films */
+.films { display: grid; gap: 14px; margin-top: 30px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
+
+/* L'arbre des compétences : une branche par famille */
+.skills { display: grid; gap: 14px; margin-top: 30px; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.branch { min-width: 0; }
+.branch h3 { margin: 0; padding: 9px 6px; background: var(--tint); color: var(--ink); font: 800 13px/1.1 var(--mono); text-transform: uppercase; letter-spacing: .04em; text-align: center; }
+.branch ul { list-style: none; margin: 0 0 0 9px; padding: 0; border-left: 2px solid var(--tint); }
+.branch li { position: relative; margin: 0; padding: 7px 0 0 9px; }
+.branch li::before { content: ""; position: absolute; left: 0; top: 30px; width: 9px; border-top: 2px solid var(--tint); }
+.branch li:last-child::after { content: ""; position: absolute; left: -2px; top: 32px; bottom: 0; width: 2px; background: var(--night); }
+.skill { display: flex; align-items: center; gap: 6px; width: 100%; padding: 0; border: 0; background: none; color: var(--concrete); font: 700 10px/1.2 var(--mono); text-align: left; cursor: pointer; }
+.skill img { flex: none; width: 48px; height: 48px; image-rendering: pixelated; box-shadow: 0 0 0 1px var(--crack); }
+.skill span { min-width: 0; overflow-wrap: anywhere; }
+.skill:hover, .skill.is-on { color: var(--bright); }
+.skill.is-on img { box-shadow: 0 0 0 3px var(--gold-light); }
+.skill:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+.skills__read { display: grid; grid-template-columns: 96px 5fr 7fr; gap: 22px; align-items: start; min-height: 250px; margin-top: 26px; padding: 18px; background: var(--concrete); color: var(--ink); box-shadow: inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 var(--concrete-dark), inset var(--px) var(--px) 0 var(--bright), 0 0 0 var(--px) var(--ink); }
+.skills__read > img { width: 96px; height: 96px; image-rendering: pixelated; }
+.skills__read h3 { margin: 0; font: 800 20px/1.2 var(--mono); text-transform: uppercase; }
+.skills__read p { margin: 6px 0 0; }
+.skills__read .skills__meta { font: 700 12px/1.4 var(--mono); color: var(--blood-dark); }
+.skills__joke { font-style: italic; }
+.ranks { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.ranks li { padding-left: 12px; border-left: 4px solid var(--rank); font-size: 15px; line-height: 1.4; }
+.ranks li:nth-child(1) { --rank: #77727e; }
+.ranks li:nth-child(2) { --rank: #fffaf0; }
+.ranks li:nth-child(3) { --rank: #3f74d6; }
+.ranks li:nth-child(4) { --rank: #d99a1c; }
+.ranks b { font: 800 12px/1.4 var(--mono); text-transform: uppercase; }
+.ranks small { margin: 0 8px; font: 12px/1.4 var(--mono); }
+.ranks small::after { content: " :"; }
+@media (max-width: 1210px) { .skills { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } }
+@media (max-width: 760px) {
+  .skills { grid-auto-flow: dense; }
+  .skills__read { grid-column: 1 / -1; grid-template-columns: 48px 1fr; gap: 14px; min-height: 0; margin-top: 0; scroll-margin: 80px 0 150px; }
+  .skills > .skills__read { margin-bottom: 14px; }
+  .skills__read > img { width: 48px; height: 48px; }
+  .ranks { grid-column: 1 / -1; }
 }
-.comic__tabs button[aria-selected="true"] { color: var(--bright); background: var(--blood-dark); box-shadow: inset 0 0 0 2px var(--blood); }
-.hint--flat { margin: 0; }
-.comic {
-  container-type: inline-size; position: relative; aspect-ratio: 16 / 9;
-  background: var(--ink); user-select: none;
-  box-shadow: 0 0 0 1px var(--crack), 10px 10px 0 rgba(0,0,0,.5);
-}
-.comic__case { position: absolute; overflow: hidden; margin: 0; }
-.comic__case img { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
-.comic__cap {
-  position: absolute; margin: 0; padding: .55cqw .8cqw;
-  background: var(--bright); color: var(--ink); box-shadow: .35cqw .35cqw 0 var(--ink);
-  font: 700 1.62cqw/1.28 "Comic Neue", "Comic Sans MS", var(--sans); text-transform: uppercase; letter-spacing: .04em;
-}
+
 .title--sub { margin-top: clamp(48px, 7vw, 80px); }
 .cast { list-style: none; padding: 0; margin: 0 auto; display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
 @media (min-width: 560px) { .cast { grid-template-columns: repeat(4, 1fr); } }
