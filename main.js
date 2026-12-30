@@ -5,7 +5,6 @@
   // ---------------------------------------------------------------- Captures
   // [fichier, légende, texte alternatif] ; l'ordre est celui de la galerie.
   const SHOTS = [
-    ["01", "La PLAZA\u00a0: ici, même la pluie est au néon", "La nuit, sous la pluie, la petite galerie de la PLAZA\u00a0: les néons LAUNDROMAT, PAWN et TATTOO se reflètent dans les flaques, Ray attend au milieu, et un Caïman lâche «\u00a0Le Bayou t'a à la bonne. Pas nous.\u00a0»"],
     ["05", "Il a commencé. Les autres aussi.", "Une rixe à un carrefour, en fin de journée\u00a0: Ray tire sur les Sirops en violet pendant que les Caïmans en vert arrivent, et deux bulles crient «\u00a0On se casse\u00a0!\u00a0» et «\u00a0On nous attaque\u00a0!\u00a0»"],
     ["31", "Le bayou, acte III\u00a0: les travaux avancent, les alligators aussi", "Un hameau sur pilotis dans le bayou, la nuit\u00a0: le bar, la boutique d'appâts et la chapelle éclairés, les pontons, l'arbre à bouteilles bleues et l'eau sombre entre les cyprès"],
     ["09", "Cinq étoiles, et ce n'est pas l'hôtel", "Cinq étoiles de recherche, la nuit\u00a0: le fourgon du SWAT et une voiture de police barrent la rue, deux agents au bouclier avancent sur Ray et un policier crie «\u00a0Les mains en l'air\u00a0!\u00a0»"],
@@ -64,8 +63,8 @@
     grid.after(more);
   }
 
-  // Les images des films s'ouvrent dans la même visionneuse, à la suite des captures.
-  document.querySelectorAll(".films img").forEach((img) => {
+  // Les images hors galerie (la ville, les films) s'ouvrent dans la même visionneuse, à la suite.
+  document.querySelectorAll("img[data-caption]").forEach((img) => {
     img.dataset.shot = SHOTS.length;
     SHOTS.push([img.getAttribute("src").slice(-7, -5), img.dataset.caption, img.alt]);
   });

@@ -311,7 +311,7 @@ p { margin: 0 0 1em; }
 .gang h3 { margin: 0 0 2px; color: var(--tint); font: 800 20px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .04em; }
 .gang__turf { font: 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--concrete-dark); }
 .gang__boss { display: flex; align-items: center; gap: 10px; margin: auto 0 0; padding-top: 12px; border-top: 1px dashed #3a343f; color: var(--bright); font: 700 13px/1 var(--mono); text-transform: uppercase; }
-.gang__boss img { width: 56px; height: 56px; image-rendering: pixelated; }
+.gang__boss img { width: 108px; height: 108px; image-rendering: pixelated; }
 
 /* BO */
 .tracks { list-style: none; margin: 0; padding: 0; counter-reset: t; }
