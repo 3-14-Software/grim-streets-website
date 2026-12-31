@@ -3,7 +3,7 @@
 "use strict";
 (() => {
   const TEXTS = {
-    b_qg: ["Le QG", "Forme les gamins et fait passer d'un âge à l'autre.", "Le chef y habite. Le loyer est réglé en regards appuyés."],
+    b_qg: ["Le QG", "Forme les larbins et fait passer d'un âge à l'autre.", "Le chef y habite. Le loyer est réglé en regards appuyés."],
     b_0: ["Labo", "Fabrique la drogue, à vendre ou à garder pour recruter.", "Aérez. Non, vraiment, aérez."],
     b_1: ["Point de deal", "Vend la drogue des labos.", "Une caravane, un parasol, aucun ticket de caisse."],
     b_2: ["Maison", "Loge 6 troupes de plus.", "Six gaillards, une salle de bains. La vraie guerre est à l'étage."],
@@ -16,7 +16,7 @@
     b_9: ["Garage", "Forme les guetteurs. Motos et bateaux s'y améliorent.", "Devis gratuit. Le reste ne l'est pas."],
     b_10: ["Église", "Appelle le cercle du culte.", "Messe à minuit, tenue sombre, venez avec votre bougie."],
     b_11: ["Ponton", "Forme zodiacs et vedettes, à moins de 12 m de l'eau.", "Oui, le toit est une coque retournée. L'architecte avait bu la tasse."],
-    b_12: ["Dépôt", "Les gamins y vident leur charge. À poser près des épaves.", "La déchetterie, mais motivée."],
+    b_12: ["Dépôt", "Les larbins y vident leur charge. À poser près des épaves.", "La déchetterie, mais motivée."],
     b_13: ["Tourelle", "Tire sur ce qui approche. Deux au plus dans le même coin.", "Des sacs de sable et quelqu'un qui n'aime pas les visites."],
     k_0: ["Batte", "Forte contre les tireurs.", "Il n'a jamais joué au base-ball."],
     k_1: ["Tireur", "Fort contre les brutes, faible contre les tourelles.", "Vise de loin, s'excuse de près."],
@@ -27,7 +27,7 @@
     k_6: ["Escort", "Fait changer de camp l'ennemi tout proche.", "Cinq secondes de conversation, et il a oublié le nom de son chef."],
     k_7: ["Zodiac", "Porte 6 troupes d'une rive à l'autre.", "S'il coule, tout le monde coule. Le canard, à l'avant, flotte."],
     k_8: ["Vedette", "Coule les zodiacs, tire sur les rives.", "Un zodiac qui a mal tourné."],
-    k_9: ["Gamin", "Démonte les épaves, bâtit, répare. Se bat très mal.", "Un stage, pas payé, avec beaucoup de responsabilités."],
+    k_9: ["Larbin", "Démonte les épaves, bâtit, répare. Se bat très mal.", "Un stage, pas payé, avec beaucoup de responsabilités."],
     k_10: ["Lance-roquettes", "Rase bâtiments et tourelles près de l'eau. Craint les vedettes.", "Pour les propriétaires qui tenaient à leur vue sur le fleuve."],
     c_0: ["Repérage", "L'hélico dévoile une zone quelques secondes.", "Il fait semblant de chercher un parking."],
     c_1: ["Raid", "L'hélico mitraille le cercle 5 secondes après l'appel, amis compris.", "Il ne demande pas qui est avec qui."],
