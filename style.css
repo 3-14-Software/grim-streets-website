@@ -339,6 +339,10 @@ p { margin: 0 0 1em; }
   box-shadow: inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 #3a3531, inset var(--px) var(--px) 0 var(--concrete-dark), 0 0 0 var(--px) var(--ink); }
 .prerelease .btn--dl .btn__meta::after { content: " · bientôt"; }
 
+/* Bande-annonce et partage */
+.trailer { display: block; width: 100%; max-width: 1144px; height: auto; aspect-ratio: 16 / 9; background: var(--ink); border: var(--px) solid var(--ink); box-shadow: 0 0 0 1px var(--crack); }
+.share { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 20px 0; color: var(--concrete); font: 12px/1.4 var(--mono); }
+
 /* Pied de page */
 .foot { padding: 36px var(--gutter) 120px; border-top: var(--px) solid var(--blood-dark); background: var(--ink); color: var(--concrete-dark); font: 12px/1.5 var(--mono); }
 .foot__row { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; max-width: 1144px; margin: 0 auto 16px; }
