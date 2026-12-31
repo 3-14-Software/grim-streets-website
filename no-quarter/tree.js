@@ -7,8 +7,8 @@
     b_0: ["Labo", "Fabrique la drogue, à vendre ou à garder pour recruter.", "Aérez. Non, vraiment, aérez."],
     b_1: ["Point de deal", "Vend la drogue des labos.", "Une caravane, un parasol, aucun ticket de caisse."],
     b_2: ["Maison", "Loge 6 troupes de plus.", "Six gaillards, une salle de bains. La vraie guerre est à l'étage."],
-    b_3: ["Armurerie", "Forme les tireurs. Armes et gilets s'y recherchent.", "Les balles sur le toit sont décoratives. Celles du dedans, moins."],
-    b_4: ["Salle de muscu", "Forme les battes et les brutes.", "Premier mois offert, les suivants aussi, si vous rendez la batte."],
+    b_3: ["Armurerie", "Forme tireurs et fusils d'assaut. Armes et gilets s'y recherchent.", "Les balles sur le toit sont décoratives. Celles du dedans, moins."],
+    b_4: ["Salle de muscu", "Forme battes, brutes et katanas.", "Premier mois offert, les suivants aussi, si vous rendez la batte."],
     b_5: ["Chenil", "Dresse les chiens et lâche la meute. Chez les Caïmans, c'est un vivier, et ce n'est pas mieux.", "Aucun n'est propre."],
     b_6: ["Tente de secours", "Forme les medics.", "Salle d'attente en plein air, magazines de 1994."],
     b_7: ["Rue chaude", "Forme les escorts et rapporte un peu d'argent.", "Le néon consomme plus que le quartier."],
@@ -17,7 +17,9 @@
     b_10: ["Église", "Appelle le cercle du culte.", "Messe à minuit, tenue sombre, venez avec votre bougie."],
     b_11: ["Ponton", "Forme zodiacs et vedettes, à moins de 12 m de l'eau.", "Oui, le toit est une coque retournée. L'architecte avait bu la tasse."],
     b_12: ["Dépôt", "Les larbins y vident leur charge. À poser près des épaves.", "La déchetterie, mais motivée."],
-    b_13: ["Tourelle", "Tire sur ce qui approche. Deux au plus dans le même coin.", "Des sacs de sable et quelqu'un qui n'aime pas les visites."],
+    b_13: ["Clôture", "Arrête tout le monde, pas les balles. Se pose à la chaîne, en glissant la souris.", "Bons voisins, bonnes clôtures. Ici, il a fallu choisir."],
+    b_14: ["Portail", "Une porte dans la clôture, qui ne s'ouvre qu'aux vôtres.", "Pas de sonnette. Les colis repartent."],
+    b_15: ["Tourelle", "Tire sur ce qui approche. Deux au plus dans le même coin.", "Des sacs de sable et quelqu'un qui n'aime pas les visites."],
     k_0: ["Batte", "Forte contre les tireurs.", "Il n'a jamais joué au base-ball."],
     k_1: ["Tireur", "Fort contre les brutes, faible contre les tourelles.", "Vise de loin, s'excuse de près."],
     k_2: ["Brute", "Forte contre les battes et les tourelles.", "Passe par les portes. Pas toujours par l'ouverture."],
@@ -29,22 +31,24 @@
     k_8: ["Vedette", "Coule les zodiacs, tire sur les rives.", "Un zodiac qui a mal tourné."],
     k_9: ["Larbin", "Démonte les épaves, bâtit, répare. Se bat très mal.", "Un stage, pas payé, avec beaucoup de responsabilités."],
     k_10: ["Lance-roquettes", "Rase bâtiments et tourelles près de l'eau. Craint les vedettes.", "Pour les propriétaires qui tenaient à leur vue sur le fleuve."],
+    k_11: ["Katana", "Fauche tout ce qui l'approche. Craint les balles et les tourelles.", "Il a vu un film. Un seul, mais souvent."],
+    k_12: ["Fusil d'assaut", "Tire par rafales, de loin, fort contre tireurs et brutes. Craint le contact en nombre.", "Trois balles à chaque fois : deux pour prévenir, une pour s'excuser."],
     c_0: ["Repérage", "L'hélico dévoile une zone quelques secondes.", "Il fait semblant de chercher un parking."],
     c_1: ["Raid", "L'hélico mitraille le cercle 5 secondes après l'appel, amis compris.", "Il ne demande pas qui est avec qui."],
-    c_2: ["Meute", "Des chiens de casse mordent l'ennemi pendant 30 secondes.", "Puis ils rentrent. Ils ont une gamelle."],
-    c_3: ["Patrouille", "La police tire dans le cercle pendant 40 secondes, sur les vôtres aussi.", "Impartiale, pour une fois."],
+    c_2: ["Meute", "Des chiens de casse mordent l'ennemi pendant 28 secondes.", "Puis ils rentrent. Ils ont une gamelle."],
+    c_3: ["Patrouille", "La police tire dans le cercle pendant 38 secondes, sur les vôtres aussi.", "Impartiale, pour une fois."],
     c_4: ["Cercle", "Trois cultistes le tracent, puis des démons en sortent et chassent l'ennemi.", "Ne pas marcher sur la craie. Ce n'est pas de la craie."],
     s_0: ["Jumelles", "Les troupes et le chef voient 4 m plus loin.", "Pour surveiller les oiseaux. Surtout ceux d'en face."],
     s_1: ["Béton", "Bâtiments : +40 % de vie.", "On y retrouvera peut-être quelqu'un."],
     s_2: ["Blindage", "Tourelles : +50 % de vie, +30 % de dégâts.", "Le trou au milieu, c'est le contrôle qualité."],
     s_3: ["Clous", "Battes et brutes : +20 % de dégâts.", "Un marteau, dix minutes, et adieu la garantie."],
-    s_4: ["Balles creuses", "Tireurs : +20 % de dégâts.", "Moins de métal, plus d'effet. Le marketing adore."],
-    s_5: ["Visée laser", "Tireurs : +2 m de portée.", "Fait aussi courir les chats."],
+    s_4: ["Balles creuses", "Tireurs et fusils d'assaut : +20 % de dégâts.", "Moins de métal, plus d'effet. Le marketing adore."],
+    s_5: ["Visée laser", "Tireurs et fusils d'assaut : +2 m de portée.", "Fait aussi courir les chats."],
     s_6: ["Gilets", "Toutes les troupes, sauf les chiens : +15 % de vie.", "Écrit GANG dans le dos, au cas où l'on hésiterait."],
     s_7: ["Céramique", "Toutes les troupes, sauf les chiens : encore +20 % de vie.", "Le carreleur n'a pas posé de question."],
     s_8: ["Protéines", "Brutes : +20 % de vie.", "Goût vanille. Enfin, goût."],
     s_9: ["Stéroïdes", "Brutes : frappent 25 % plus vite.", "Lire la notice. Trop tard, il a mangé la notice."],
-    s_10: ["Footing", "Battes et tireurs : courent 12 % plus vite.", "Ils disent que c'est pour la santé."],
+    s_10: ["Footing", "Battes, tireurs et katanas : courent 12 % plus vite.", "Ils disent que c'est pour la santé."],
     s_11: ["Muselière d'acier", "Chiens : qui les fuit reste 2 secondes par terre, au lieu d'une.", "Elle n'empêche rien. Elle ajoute."],
     s_12: ["Collier à pointes", "Chiens : +40 % de vie.", "Il se trouve très beau."],
     s_13: ["Grande meute", "La meute vient à 8 chiens, au lieu de 6.", "Les deux nouveaux n'ont pas de prénom. Ils ont un surnom."],
@@ -72,6 +76,10 @@
     s_35: ["Pare-buffle", "Guetteurs et bateaux : +60 % de vie.", "Aucun buffle recensé dans le quartier. Vous voyez, ça marche."],
     s_36: ["Double réservoir", "L'hélico du repérage reste 22 secondes, au lieu de 12.", "Le plein est à vos frais."],
     s_37: ["Roquettes", "Les tourelles tirent des roquettes, et le ponton forme la vedette lance-roquettes.", "La subtilité avait fait son temps."],
+    s_38: ["Affûtage", "Katanas : +25 % de dégâts.", "Coupe une feuille de papier en deux. Et ce qu'il y a derrière."],
+    s_39: ["Plans de tourelle", "Permet de monter des tourelles.", "Notice en suédois, il reste toujours une vis."],
+    s_40: ["Barbelé", "Permet de poser clôtures et portails.", "Le lierre mettait trop longtemps."],
+    s_41: ["Barricade", "Clôtures et portails : trois fois plus solides, et ils arrêtent les balles.", "De la tôle, des planches et beaucoup de mauvaise foi."],
   };
   const NQ = window.NQ;
   const board = document.getElementById("tree");
@@ -84,9 +92,9 @@
   const homeOf = (home) => (home === -1 ? "b_qg" : `b_${home}`);
   const add = (id, data, kind, home, needs) => nodes.set(id, { id, data, kind, home, needs, age: data.age ?? 1 });
   add("b_qg", {}, "build", "b_qg", []);
-  NQ.builds.forEach((data) => add(data.id, data, "build", data.id, []));
-  add(NQ.turret.id, NQ.turret, "build", NQ.turret.id, []);
   const needsOf = (data) => [homeOf(data.home), ...(data.after >= 0 ? [`s_${data.after}`] : [])];
+  // Clôture, portail et tourelle n'ont pas de colonne : ils se rangent sous la recherche qui les permet, au dépôt.
+  [...NQ.builds, NQ.turret].forEach((data) => ("home" in data ? add(data.id, data, "build", homeOf(data.home), needsOf(data)) : add(data.id, data, "build", data.id, [])));
   NQ.kinds.forEach((data) => add(data.id, data, "unit", homeOf(data.home), needsOf(data)));
   NQ.calls.forEach((data) => add(data.id, data, "call", homeOf(data.home), needsOf(data)));
   NQ.studies.forEach((data) => add(data.id, data, "study", homeOf(data.home), needsOf(data)));
